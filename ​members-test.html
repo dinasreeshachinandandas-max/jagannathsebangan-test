@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>সদস্য ও চাঁদা ট্র্যাকার • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1120px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (min-width: 700px) { .stats-grid { grid-template-columns: repeat(3, 1fr); } }
+.stat-box {
+  background: #fffaf0;
+  border: 1.5px solid #e6c89c;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.stat-val { font-size: 1.3rem; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-green { background: var(--success); }
+.btn-red { background: var(--danger); }
+.search-row { margin: 14px 0 10px; }
+.search-row input { max-width: 340px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; text-align: left; }
+th { background: var(--primary); color: #fffbeb; padding: 10px 12px; }
+td { padding: 9px 12px; border-bottom: 1px solid #f1e4d6; }
+tr:nth-child(even) { background: #fffcf5; }
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">📋 সদস্য ও চাঁদা ট্র্যাকার</div>
+      <div class="mod-sub">সদস্যদের তথ্য, চাঁদা ও অনুদান স্ট্যাটাস • members-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="seva-roster-test.html" class="mod-link">🪔 সেবা রোস্টার</a>
+      <a href="members-test.html" class="mod-link active">📋 সদস্য ও চাঁদা</a>
+      <a href="notice-test.html" class="mod-link">📢 নোটিশ বোর্ড</a>
+      <a href="media-hub-test.html" class="mod-link">🎬 মিডিয়া হাব</a>
+      <a href="festival-test.html" class="mod-link">🎉 উৎসব</a>
+      <a href="https://jagannathsebangan.vercel.app/panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:4px;">
+      📋 সদস্য তালিকা ও চাঁদা সংগ্রহ ট্র্যাকার
+    </h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      সদস্যদের নাম, এলাকা, মোবাইল ও চাঁদার হিসাব যুক্ত ও অনুসন্ধান করুন।
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">মোট সদস্য</div>
+        <div id="mTotalCount" class="stat-val">০ জন</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">মোট চাঁদা / অনুদান</div>
+        <div id="mTotalPaid" class="stat-val">৳ ০</div>
+      </div>
+      <div class="stat-box">
+        <div style="font-size:0.8rem; font-weight:700; color:var(--text-muted);">পরিশোধিত রেকর্ড</div>
+        <div id="mPaidCount" class="stat-val">০টি</div>
+      </div>
+    </div>
+
+    <form id="memberForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="mName">সদস্যের নাম *</label>
+          <input type="text" id="mName" required placeholder="সদস্যের পূর্ণ নাম" />
+        </div>
+        <div class="form-group">
+          <label for="mArea">এলাকা / বিভাগ *</label>
+          <input type="text" id="mArea" required placeholder="যেমন: উত্তর সাহাপুর / সেনবাগ / প্রবাস" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="mPhone">মোবাইল নম্বর *</label>
+          <input type="tel" id="mPhone" required placeholder="017XXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="mAmount">চাঁদা / অনুদানের পরিমাণ (৳) *</label>
+          <input type="number" id="mAmount" min="0" step="any" required placeholder="যেমন: 200" />
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="mStatus">অবস্থা</label>
+          <select id="mStatus">
+            <option value="পরিশোধিত">পরিশোধিত</option>
+            <option value="আংশিক">আংশিক</option>
+            <option value="বকেয়া">বকেয়া</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="mNote">মন্তব্য / মাস বা উৎসব</label>
+          <input type="text" id="mNote" placeholder="যেমন: ডিসেম্বর ২০২৬ / প্রতিষ্ঠা বার্ষিকী" />
+        </div>
+      </div>
+      <button type="submit" class="btn btn-green">➕ সদস্য / চাঁদা সংরক্ষণ করুন</button>
+    </form>
+
+    <div class="search-row">
+      <input type="search" id="mSearch" placeholder="🔍 নাম, এলাকা বা মোবাইল দিয়ে খুঁজুন..." />
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>নাম</th>
+            <th>এলাকা</th>
+            <th>মোবাইল</th>
+            <th>পরিমাণ (৳)</th>
+            <th>অবস্থা</th>
+            <th>নোট</th>
+            <th style="width:85px;">অ্যাকশন</th>
+          </tr>
+        </thead>
+        <tbody id="mBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const KEY = "sebangan_members_tracker_v1";
+  const DEFAULTS = [
+    { id: "m-1", name: "শ্রীমান দিলীপ চন্দ্র সাহা", area: "উত্তর সাহাপুর", phone: "01711369035", amount: 1000, status: "পরিশোধিত", note: "নিত্য সেবা তহবিল" },
+    { id: "m-2", name: "শ্রীবাস চন্দ্র বৈষ্ণব", area: "উত্তর সাহাপুর", phone: "01711369035", amount: 500, status: "পরিশোধিত", note: "মাসিক অনুদান" }
+  ];
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const arr = raw ? JSON.parse(raw) : null;
+      return Array.isArray(arr) && arr.length ? arr : DEFAULTS.slice();
+    } catch (_) {
+      return DEFAULTS.slice();
+    }
+  }
+  function save(arr) {
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function render() {
+    const all = load();
+    const q = (document.getElementById("mSearch").value || "").trim().toLowerCase();
+    const rows = !q
+      ? all
+      : all.filter((m) => [m.name, m.area, m.phone, m.status, m.note].some((v) => String(v || "").toLowerCase().includes(q)));
+
+    const totalAmt = all.reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const paidCount = all.filter((x) => x.status === "পরিশোধিত").length;
+    document.getElementById("mTotalCount").textContent = `${all.length} জন`;
+    document.getElementById("mTotalPaid").textContent = "৳ " + totalAmt.toLocaleString("bn-BD");
+    document.getElementById("mPaidCount").textContent = `${paidCount}টি`;
+
+    const body = document.getElementById("mBody");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="7" style="text-align:center; padding:14px;">কোনো সদস্য রেকর্ড পাওয়া যায়নি।</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows
+      .map(
+        (m) => `
+        <tr>
+          <td><strong>${esc(m.name)}</strong></td>
+          <td>${esc(m.area)}</td>
+          <td>${esc(m.phone)}</td>
+          <td style="font-weight:800;">৳ ${(Number(m.amount) || 0).toLocaleString("bn-BD")}</td>
+          <td><strong>${esc(m.status)}</strong></td>
+          <td>${esc(m.note || "-")}</td>
+          <td><button type="button" data-del="${esc(m.id)}" class="btn btn-red">মুছুন</button></td>
+        </tr>
+      `
+      )
+      .join("");
+
+    body.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        save(load().filter((x) => x.id !== btn.getAttribute("data-del")));
+        render();
+      });
+    });
+  }
+
+  document.getElementById("memberForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rec = {
+      id: "m-" + Date.now(),
+      name: document.getElementById("mName").value.trim(),
+      area: document.getElementById("mArea").value.trim(),
+      phone: document.getElementById("mPhone").value.trim(),
+      amount: Number(document.getElementById("mAmount").value) || 0,
+      status: document.getElementById("mStatus").value,
+      note: document.getElementById("mNote").value.trim()
+    };
+    if (!rec.name || !rec.phone) return;
+    const arr = load();
+    arr.unshift(rec);
+    save(arr);
+    render();
+    e.target.reset();
+  });
+
+  document.getElementById("mSearch").addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

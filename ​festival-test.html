@@ -1,1 +1,652 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>উৎসব নিমন্ত্রণপত্র ও প্রচার মডিউল • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1140px;
+  margin: 20px auto 44px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 960px) {
+  main.mod-main { grid-template-columns: 1fr 1.05fr; align-items: start; }
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.card-title {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+.card-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.grid-3 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  background: #fff;
+  color: var(--text-main);
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(93,25,11,0.12);
+}
+.media-upload-box {
+  background: #fffaf0;
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  padding: 10px;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.btn {
+  text-decoration: none;
+  border: none;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--primary), #852410); color: #fffbeb; }
+.btn-green { background: var(--success); }
+.btn-amber { background: var(--accent); color: #291711; }
+.btn-wa { background: #16a34a; }
+.btn-blue { background: #0284c7; }
+.btn-red { background: var(--danger); }
 
+/* নিমন্ত্রণপত্র কার্ড */
+.invitation-card {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff4d6 100%);
+  border: 3px double var(--accent);
+  border-radius: 20px;
+  padding: 22px 18px;
+  text-align: center;
+  position: relative;
+  box-shadow: inset 0 0 0 2px rgba(245, 158, 11, 0.25), 0 10px 24px rgba(93, 25, 11, 0.12);
+}
+.inv-top-tag {
+  display: inline-block;
+  background: var(--primary);
+  color: #fde68a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.inv-monogram {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2.5px solid var(--gold);
+  margin: 0 auto 8px;
+  display: block;
+  background: #fff;
+}
+.inv-temple { font-size: 1rem; font-weight: 800; color: var(--primary); }
+.inv-fest-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 6px 0 8px;
+  line-height: 1.3;
+}
+.inv-meta-box {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid #e6c89c;
+  border-radius: 14px;
+  padding: 12px;
+  font-size: 0.92rem;
+  margin: 10px 0;
+  text-align: left;
+}
+.inv-message {
+  font-size: 0.94rem;
+  color: var(--text-main);
+  white-space: pre-line;
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px dashed var(--accent);
+}
+.inv-footer {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-top: 10px;
+}
+
+/* সংরক্ষিত উৎসব প্রচার তালিকা */
+.promo-feed-list {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.promo-item-card {
+  background: #fffaf0;
+  border: 1.5px solid #e6c89c;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 6px 16px rgba(93, 25, 11, 0.07);
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+@media print {
+  header.mod-header,
+  .form-side-card,
+  .promo-feed-list,
+  .no-print {
+    display: none !important;
+  }
+  main.mod-main {
+    display: block !important;
+    margin: 0 auto !important;
+    max-width: 780px !important;
+  }
+  body { background: #fff !important; }
+}
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">🎉 উৎসব নিমন্ত্রণপত্র ও প্রচার মডিউল</div>
+      <div class="mod-sub">নিমন্ত্রণপত্র, ছবি, অডিও, ভিডিও ও প্রচার টেক্সট • festival-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="festival-test.html" class="mod-link active">🎉 উৎসব</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
+
+<main class="mod-main">
+  <!-- বাম পাশ: নিমন্ত্রণপত্র ও প্রচার তথ্য ফর্ম -->
+  <section class="card form-side-card">
+    <span class="badge">✓ স্বতন্ত্র উৎসব প্রচার মডিউল</span>
+    <h1 class="card-title" style="margin-top:8px;">✍️ উৎসবের নিমন্ত্রণপত্র ও প্রচার কন্টেন্ট তৈরি করুন</h1>
+    <p class="card-desc">
+      উৎসবের তথ্য, নিমন্ত্রণবার্তা ও প্রচার টেক্সট লিখুন এবং প্রয়োজন অনুযায়ী ছবি, অডিও বা ভিডিও যুক্ত করুন।
+    </p>
+
+    <form id="festPromoForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="festPreset">উৎসব নির্বাচন / ধরণ</label>
+          <select id="festPreset">
+            <option value="প্রতিষ্ঠা বার্ষিকী মহোৎসব">প্রতিষ্ঠা বার্ষিকী মহোৎসব</option>
+            <option value="শ্রীল হরিদাস ঠাকুর নির্যাণ মহোৎসব">শ্রীল হরিদাস ঠাকুর নির্যাণ মহোৎসব</option>
+            <option value="অন্নকূট মহোৎসব">অন্নকূট মহোৎসব</option>
+            <option value="শ্রী শ্রী জগন্নাথ দেব রথযাত্রা">শ্রী শ্রী জগন্নাথ দেব রথযাত্রা</option>
+            <option value="শ্রীকৃষ্ণ জন্মাষ্টমী মহোৎসব">শ্রীকৃষ্ণ জন্মাষ্টমী মহোৎসব</option>
+            <option value="কাস্টম উৎসব">কাস্টম উৎসব</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="festTitle">উৎসবের পূর্ণ শিরোনাম *</label>
+          <input type="text" id="festTitle" required value="প্রতিষ্ঠা বার্ষিকী ও মহাপ্রসাদ বিতরণ মহোৎসব" placeholder="উৎসবের নাম লিখুন" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="festDate">তারিখ ও তিথি *</label>
+          <input type="text" id="festDate" required value="২৫ ডিসেম্বর ২০২৬ • পৌষ শুক্লা" placeholder="যেমন: ২৫ ডিসেম্বর ২০২৬" />
+        </div>
+        <div class="form-group">
+          <label for="festTime">সময়সূচি *</label>
+          <input type="text" id="festTime" required value="সকাল ৮:০০ ঘটিকা হতে সন্ধ্যা আরতি ও মহাপ্রসাদ" placeholder="যেমন: সকাল ৮টা হতে" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="festVenue">স্থান / ঠিকানা *</label>
+          <input type="text" id="festVenue" required value="শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী" placeholder="অনুষ্ঠানস্থল" />
+        </div>
+        <div class="form-group">
+          <label for="festHost">নিমন্ত্রণকারী / আয়োজক</label>
+          <input type="text" id="festHost" value="পরিচালনা পর্ষদ ও ভক্তবৃন্দ • শ্রী শ্রী জগন্নাথ সেবাঙ্গন" placeholder="আয়োজকের নাম" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="festInviteText">নিমন্ত্রণপত্র ও প্রচার টেক্সট *</label>
+        <textarea id="festInviteText" rows="4" required placeholder="ভক্ত ও শুভানুধ্যায়ীদের প্রতি নিমন্ত্রণবার্তা ও প্রচার টেক্সট লিখুন...">হরে কৃষ্ণ! রাধে রাধে। পবিত্র উৎসব উপলক্ষে শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জের পক্ষ থেকে আপনাকে সপরিবারে সবান্ধব সাদর আমন্ত্রণ জানাই। পূজা, অর্চনা, পাঠ, হরিনাম সংকীর্তন ও মহাপ্রসাদ গ্রহণে উপস্থিত থাকার বিনীত অনুরোধ রইল।</textarea>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="festImgUrl">ছবির লিংক (URL - ঐচ্ছিক)</label>
+          <input type="url" id="festImgUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="festMediaUrl">অডিও বা ভিডিওর লিংক (URL - ঐচ্ছিক)</label>
+          <input type="url" id="festMediaUrl" placeholder="https://..." />
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:14px;">
+        <div class="media-upload-box">
+          <label for="festImgFile" style="font-size:0.8rem;">📸 ছবি ফাইল</label>
+          <input type="file" id="festImgFile" accept="image/*" style="padding:5px; font-size:0.8rem;" />
+        </div>
+        <div class="media-upload-box">
+          <label for="festAudioFile" style="font-size:0.8rem;">🎵 অডিও ফাইল</label>
+          <input type="file" id="festAudioFile" accept="audio/*" style="padding:5px; font-size:0.8rem;" />
+        </div>
+        <div class="media-upload-box">
+          <label for="festVideoFile" style="font-size:0.8rem;">🎥 ভিডিও ফাইল</label>
+          <input type="file" id="festVideoFile" accept="video/*" style="padding:5px; font-size:0.8rem;" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary">💾 প্রচার তালিকায় সংরক্ষণ করুন</button>
+        <button type="button" id="speakInviteBtn" class="btn btn-green">🔊 নিমন্ত্রণ অডিও শুনুন</button>
+        <button type="button" id="stopInviteAudioBtn" class="btn btn-red">⏹️ বন্ধ</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ডান পাশ: লাইভ নিমন্ত্রণপত্র প্রিভিউ ও শেয়ার -->
+  <section class="card">
+    <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <h2 class="card-title" style="margin-bottom:0;">💌 লাইভ নিমন্ত্রণপত্র প্রিভিউ</h2>
+      <span class="badge">প্রিন্ট / WhatsApp Ready</span>
+    </div>
+
+    <div id="liveInvitationCard" class="invitation-card">
+      <div class="inv-top-tag" id="prevTag">🕉️ সাদর আমন্ত্রণপত্র • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
+      <img
+        src="https://jagannathsebangan.vercel.app/Tample_logo_192.png"
+        alt="মনোগ্রাম"
+        class="inv-monogram"
+        onerror="this.src='https://jagannathsebangan.vercel.app/favicon.ico';"
+      />
+      <div class="inv-temple">শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ</div>
+      <div id="prevTitle" class="inv-fest-title">প্রতিষ্ঠা বার্ষিকী ও মহাপ্রসাদ বিতরণ মহোৎসব</div>
+
+      <div class="inv-meta-box">
+        <div><strong>📅 তারিখ ও তিথি:</strong> <span id="prevDate">২৫ ডিসেম্বর ২০২৬ • পৌষ শুক্লা</span></div>
+        <div><strong>🕒 সময়:</strong> <span id="prevTime">সকাল ৮:০০ ঘটিকা হতে সন্ধ্যা আরতি ও মহাপ্রসাদ</span></div>
+        <div><strong>📍 স্থান:</strong> <span id="prevVenue">শ্রী শ্রী জগন্নাথ সেবাঙ্গন, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</span></div>
+      </div>
+
+      <div id="prevMessage" class="inv-message"></div>
+      <div id="prevMediaBox" style="margin-top:10px;"></div>
+      <div id="prevHost" class="inv-footer">পরিচালনা পর্ষদ ও ভক্তবৃন্দ • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:14px;">
+      <button type="button" id="copyInviteBtn" class="btn btn-green">📋 নিমন্ত্রণ টেক্সট কপি</button>
+      <a id="waInviteBtn" href="#" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp-এ পাঠান</a>
+      <button type="button" onclick="window.print();" class="btn btn-blue">🖨️ প্রিন্ট / PDF</button>
+    </div>
+  </section>
+
+  <!-- নিচে: সংরক্ষিত উৎসব প্রচার পোস্টসমূহ -->
+  <section class="card promo-feed-list">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+      <div>
+        <h2 class="card-title" style="margin-bottom:2px;">📢 সংরক্ষিত উৎসব প্রচার কার্ড ও মিডিয়া</h2>
+        <p class="card-desc" style="margin-bottom:0;">আপনার যুক্ত করা নিমন্ত্রণপত্র, ছবি, অডিও ও ভিডিও প্রচার পোস্টগুলো নিচে সংরক্ষিত থাকবে।</p>
+      </div>
+      <span id="savedPromoCount" class="badge">মোট সংরক্ষিত: ০টি</span>
+    </div>
+    <div id="promoCardsGrid" class="grid-2" style="margin-top:12px;"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "sebangan_festival_promos_v1";
+  const MONOGRAM_URL = "https://jagannathsebangan.vercel.app/Tample_logo_192.png";
+  const PORTAL_URL = "https://jagannathsebangan.vercel.app";
+
+  const presetEl = document.getElementById("festPreset");
+  const titleEl = document.getElementById("festTitle");
+  const dateEl = document.getElementById("festDate");
+  const timeEl = document.getElementById("festTime");
+  const venueEl = document.getElementById("festVenue");
+  const hostEl = document.getElementById("festHost");
+  const textEl = document.getElementById("festInviteText");
+  const imgUrlEl = document.getElementById("festImgUrl");
+  const mediaUrlEl = document.getElementById("festMediaUrl");
+  const imgFileEl = document.getElementById("festImgFile");
+  const audioFileEl = document.getElementById("festAudioFile");
+  const videoFileEl = document.getElementById("festVideoFile");
+
+  let uploadedImgData = "";
+  let uploadedAudioData = "";
+  let uploadedVideoData = "";
+
+  function esc(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buildShareText() {
+    return [
+      "🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ",
+      "🎉 " + (titleEl.value || "").trim(),
+      "📅 তারিখ: " + (dateEl.value || "").trim(),
+      "🕒 সময়: " + (timeEl.value || "").trim(),
+      "📍 স্থান: " + (venueEl.value || "").trim(),
+      "",
+      (textEl.value || "").trim(),
+      "",
+      "🙏 আয়োজনে: " + (hostEl.value || "পরিচালনা পর্ষদ ও ভক্তবৃন্দ").trim(),
+      "🌐 পোর্টাল: " + PORTAL_URL
+    ].join("\n");
+  }
+
+  function updateLivePreview() {
+    document.getElementById("prevTag").textContent = "🕉️ " + (presetEl.value || "উৎসব নিমন্ত্রণপত্র") + " • স্থাপিত: ১৩৮০ বঙ্গাব্দ";
+    document.getElementById("prevTitle").textContent = titleEl.value.trim() || "উৎসবের শিরোনাম";
+    document.getElementById("prevDate").textContent = dateEl.value.trim() || "-";
+    document.getElementById("prevTime").textContent = timeEl.value.trim() || "-";
+    document.getElementById("prevVenue").textContent = venueEl.value.trim() || "-";
+    document.getElementById("prevMessage").textContent = textEl.value.trim() || "";
+    document.getElementById("prevHost").textContent = hostEl.value.trim() || "পরিচালনা পর্ষদ ও ভক্তবৃন্দ";
+
+    const imgSrc = uploadedImgData || (imgUrlEl.value || "").trim();
+    const extraMediaSrc = (mediaUrlEl.value || "").trim();
+    let mediaHtml = "";
+
+    if (imgSrc) {
+      mediaHtml += `<img src="${esc(imgSrc)}" alt="উৎসবের ছবি" onerror="this.src='${MONOGRAM_URL}';" style="width:100%; max-height:240px; object-fit:cover; border-radius:12px; margin-top:6px; border:1px solid #e6c89c;" />`;
+    }
+    if (uploadedAudioData) {
+      mediaHtml += `<audio src="${esc(uploadedAudioData)}" controls style="width:100%; margin-top:8px;"></audio>`;
+    }
+    if (uploadedVideoData) {
+      mediaHtml += `<video src="${esc(uploadedVideoData)}" controls style="width:100%; max-height:260px; border-radius:12px; margin-top:8px; background:#000;"></video>`;
+    } else if (extraMediaSrc) {
+      if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(extraMediaSrc)) {
+        mediaHtml += `<audio src="${esc(extraMediaSrc)}" controls style="width:100%; margin-top:8px;"></audio>`;
+      } else {
+        mediaHtml += `<div style="margin-top:8px; font-size:0.84rem;"><a href="${esc(extraMediaSrc)}" target="_blank" rel="noopener" style="color:#5d190b; font-weight:700; text-decoration:underline;">🎬 সংযুক্ত মিডিয়া লিংক দেখুন</a></div>`;
+      }
+    }
+
+    document.getElementById("prevMediaBox").innerHTML = mediaHtml;
+
+    const shareTxt = buildShareText();
+    document.getElementById("waInviteBtn").href = "https://wa.me/?text=" + encodeURIComponent(shareTxt);
+  }
+
+  function readFile(input, cb) {
+    const f = input && input.files && input.files[0] ? input.files[0] : null;
+    if (!f) return cb("");
+    const reader = new FileReader();
+    reader.onload = () => cb(String(reader.result || ""));
+    reader.onerror = () => cb("");
+    reader.readAsDataURL(f);
+  }
+
+  if (presetEl) {
+    presetEl.addEventListener("change", () => {
+      if (presetEl.value !== "কাস্টম উৎসব") {
+        titleEl.value = presetEl.value;
+      }
+      updateLivePreview();
+    });
+  }
+
+  [titleEl, dateEl, timeEl, venueEl, hostEl, textEl, imgUrlEl, mediaUrlEl].forEach((el) => {
+    if (el) el.addEventListener("input", updateLivePreview);
+  });
+
+  if (imgFileEl) {
+    imgFileEl.addEventListener("change", () => readFile(imgFileEl, (d) => { uploadedImgData = d; updateLivePreview(); }));
+  }
+  if (audioFileEl) {
+    audioFileEl.addEventListener("change", () => readFile(audioFileEl, (d) => { uploadedAudioData = d; updateLivePreview(); }));
+  }
+  if (videoFileEl) {
+    videoFileEl.addEventListener("change", () => readFile(videoFileEl, (d) => { uploadedVideoData = d; updateLivePreview(); }));
+  }
+
+  document.getElementById("copyInviteBtn").addEventListener("click", async () => {
+    const txt = buildShareText();
+    try {
+      await navigator.clipboard.writeText(txt);
+      alert("✓ নিমন্ত্রণপত্র ও প্রচার টেক্সট কপি হয়েছে!");
+    } catch (_) {
+      alert(txt);
+    }
+  });
+
+  document.getElementById("speakInviteBtn").addEventListener("click", () => {
+    const speech = `${titleEl.value}. তারিখ: ${dateEl.value}. সময়: ${timeEl.value}. স্থান: ${venueEl.value}. ${textEl.value}`;
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(speech);
+      u.lang = "bn-BD";
+      window.speechSynthesis.speak(u);
+    } else {
+      alert(speech);
+    }
+  });
+
+  document.getElementById("stopInviteAudioBtn").addEventListener("click", () => {
+    if ("speechSynthesis" in window) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+  });
+
+  function loadPromos() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function savePromos(arr) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr.slice(0, 20)));
+    } catch (_) {}
+  }
+
+  function renderPromos() {
+    const grid = document.getElementById("promoCardsGrid");
+    const countBadge = document.getElementById("savedPromoCount");
+    const items = loadPromos();
+    if (countBadge) countBadge.textContent = `মোট সংরক্ষিত: ${items.length}টি`;
+    if (!grid) return;
+
+    if (!items.length) {
+      grid.innerHTML = '<div style="font-size:0.88rem; color:var(--text-muted); grid-column:1/-1;">এখনো কোনো উৎসব প্রচার কার্ড সংরক্ষণ করা হয়নি। বামের ফর্ম থেকে সংরক্ষণ করুন।</div>';
+      return;
+    }
+
+    grid.innerHTML = items
+      .map((p) => {
+        let media = "";
+        if (p.image) {
+          media += `<img src="${esc(p.image)}" alt="${esc(p.title)}" onerror="this.src='${MONOGRAM_URL}';" style="width:100%; height:190px; object-fit:cover; border-radius:10px; margin-top:8px;" />`;
+        }
+        if (p.audio) {
+          media += `<audio src="${esc(p.audio)}" controls style="width:100%; margin-top:8px;"></audio>`;
+        }
+        if (p.video) {
+          media += `<video src="${esc(p.video)}" controls style="width:100%; max-height:220px; border-radius:10px; margin-top:8px; background:#000;"></video>`;
+        }
+        const waText = encodeURIComponent(`🎉 ${p.title}\n📅 ${p.date} | 🕒 ${p.time}\n📍 ${p.venue}\n\n${p.message}`);
+        return `
+          <div class="promo-item-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge">${esc(p.preset)}</span>
+              <span style="font-size:0.74rem; color:var(--text-muted);">${esc(p.savedAt || "")}</span>
+            </div>
+            <div style="font-size:1.1rem; font-weight:800; color:var(--primary-dark); margin-top:6px;">${esc(p.title)}</div>
+            <div style="font-size:0.84rem; color:var(--text-muted); margin-top:3px;">
+              📅 ${esc(p.date)} • 🕒 ${esc(p.time)}<br />
+              📍 ${esc(p.venue)}
+            </div>
+            <div style="font-size:0.9rem; color:var(--text-main); margin-top:8px; white-space:pre-line;">${esc(p.message)}</div>
+            ${media}
+            <div class="btn-row">
+              <a href="https://wa.me/?text=${waText}" target="_blank" rel="noopener" class="btn btn-wa" style="padding:6px 11px; font-size:0.78rem;">💬 WhatsApp</a>
+              <button type="button" data-del-promo="${esc(p.id)}" class="btn btn-red" style="padding:6px 11px; font-size:0.78rem;">মুছুন</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    grid.querySelectorAll("[data-del-promo]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del-promo");
+        savePromos(loadPromos().filter((x) => x.id !== id));
+        renderPromos();
+      });
+    });
+  }
+
+  document.getElementById("festPromoForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const record = {
+      id: "fest-" + Date.now(),
+      preset: presetEl.value,
+      title: titleEl.value.trim(),
+      date: dateEl.value.trim(),
+      time: timeEl.value.trim(),
+      venue: venueEl.value.trim(),
+      host: hostEl.value.trim(),
+      message: textEl.value.trim(),
+      image: uploadedImgData || (imgUrlEl.value || "").trim(),
+      audio: uploadedAudioData,
+      video: uploadedVideoData || (!(mediaUrlEl.value || "").match(/\.(mp3|wav|ogg|m4a)(\?|$)/i) ? (mediaUrlEl.value || "").trim() : ""),
+      savedAt: new Date().toLocaleString("bn-BD")
+    };
+    if (!record.title || !record.message) return;
+
+    const list = loadPromos();
+    list.unshift(record);
+    savePromos(list);
+    renderPromos();
+    alert("✓ উৎসবের নিমন্ত্রণপত্র ও প্রচার কার্ড সংরক্ষিত হয়েছে!");
+  });
+
+  updateLivePreview();
+  renderPromos();
+})();
+</script>
+</body>
+</html>

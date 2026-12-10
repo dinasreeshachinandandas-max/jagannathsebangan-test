@@ -1,1 +1,283 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>অনলাইন ডোনেশন ও Bangla QR • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  main.mod-main { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.qr-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(90deg, #b91c1c, #5d190b 55%, #15803d);
+  color: #fff;
+  padding: 12px 14px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.qr-frame {
+  background: #fffdf7;
+  border: 2px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px;
+  text-align: center;
+}
+.qr-frame img {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid #ead7c3;
+}
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.fx-result {
+  background: #fffbeb;
+  border: 1.5px solid #f59e0b;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin-top: 8px;
+}
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+@media (min-width: 640px) { .fx-grid { grid-template-columns: repeat(3, 1fr); } }
+.fx-chip {
+  background: #fffaf0;
+  border: 1px solid #f3d08a;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  color: var(--primary);
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn-primary { background: linear-gradient(135deg, var(--primary), #852410); color: #fffbeb; flex: 1; }
+.btn-green { background: var(--success); color: #fff; }
+.btn-amber { background: var(--accent); color: #291711; }
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">💝 অনলাইন ডোনেশন ও Bangla QR মডিউল</div>
+      <div class="mod-sub">স্বতন্ত্র ডোনেশন ও কারেন্সি প্যানেল • donation-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link active">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <div class="qr-banner">
+      <div>
+        <div style="font-weight:800; font-size:1rem;">🇧🇩 Bangla QR • IFIC Bank PLC</div>
+        <div style="font-size:0.78rem; opacity:0.92;">SREE JAGANNATH SEBANGON • 01711369035</div>
+      </div>
+      <span style="background:var(--gold); color:#291711; font-size:0.74rem; font-weight:800; padding:3px 9px; border-radius:999px;">✓ Verified</span>
+    </div>
+
+    <div class="qr-frame">
+      <img
+        src="https://jagannathsebangan.vercel.app/bangla-qr-ific.png"
+        alt="Bangla QR IFIC Bank"
+        onerror="this.src='https://jagannathsebangan.vercel.app/Tample_logo_192.png';"
+      />
+      <div style="font-weight:800; color:var(--primary); font-size:0.95rem; margin-top:10px;">SREE JAGANNATH SEBANGON</div>
+      <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">মোবাইল / মার্চেন্ট: <strong>01711369035</strong> • উত্তর সাহাপুর, সেনবাগ, নোয়াখালী</div>
+    </div>
+
+    <div class="btn-row">
+      <a href="https://form.jotform.com/262480864636062" target="_blank" rel="noopener" class="btn btn-primary">
+        💝 অনলাইন ডোনেশন ফর্ম খুলুন
+      </a>
+      <button type="button" id="speakDonationGuideBtn" class="btn btn-green">🔊 গাইড অডিও</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h1 style="font-size:1.2rem; font-weight:800; color:var(--primary); margin-bottom:4px;">💱 আন্তর্জাতিক মুদ্রা কনভার্টার (BDT)</h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">যেকোনো মুদ্রায় অনুদানের আনুমানিক বাংলাদেশী টাকা (BDT) হিসাব দেখুন।</p>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="dAmt">পরিমাণ</label>
+        <input type="number" id="dAmt" value="100" min="0" step="any" />
+      </div>
+      <div class="form-group">
+        <label for="dCurr">মুদ্রা</label>
+        <select id="dCurr">
+          <option value="USD">USD ($)</option>
+          <option value="INR">INR (₹)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="AED">AED (د.إ)</option>
+          <option value="SGD">SGD (S$)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="dResult" class="fx-result">100 USD ≈ ৳12,504.00 BDT</div>
+
+    <div class="fx-grid">
+      <div class="fx-chip">1 USD ≈ ৳125.04</div>
+      <div class="fx-chip">1 INR ≈ ৳1.35</div>
+      <div class="fx-chip">1 GBP ≈ ৳162.49</div>
+      <div class="fx-chip">1 EUR ≈ ৳135.00</div>
+      <div class="fx-chip">1 AED ≈ ৳34.05</div>
+      <div class="fx-chip">1 SGD ≈ ৳96.20</div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const rates = { USD: 125.04, INR: 1.35, GBP: 162.49, EUR: 135.00, AED: 34.05, SGD: 96.20 };
+  const amt = document.getElementById("dAmt");
+  const curr = document.getElementById("dCurr");
+  const res = document.getElementById("dResult");
+
+  function calc() {
+    const v = parseFloat(amt.value) || 0;
+    const c = curr.value || "USD";
+    const r = rates[c] || 125.04;
+    res.textContent = `${v.toLocaleString("en-US")} ${c} ≈ ৳${(v * r).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} BDT`;
+  }
+  amt.addEventListener("input", calc);
+  curr.addEventListener("change", calc);
+  calc();
+
+  const guideBtn = document.getElementById("speakDonationGuideBtn");
+  if (guideBtn) {
+    guideBtn.addEventListener("click", () => {
+      const msg = "অনুদান পাঠাতে আপনার বিকাশ, রকেট, উপায় বা ব্যাংক অ্যাপ থেকে Bangla QR স্ক্যান করুন। মার্চেন্ট নাম শ্রী জগন্নাথ সেবাঙ্গন, নম্বর ০১৭১১৩৬৯০৩৫।";
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
+      } else {
+        alert(msg);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

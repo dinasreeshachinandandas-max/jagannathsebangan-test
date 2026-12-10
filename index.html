@@ -150,17 +150,32 @@ main.hub-main {
 </header>
 
 <main class="hub-main">
-  <div id="offlineNetworkBanner" style="display:none; background:#fef2f2; border:1.5px solid #dc2626; color:#7f1d1d; padding:10px 14px; border-radius:12px; font-weight:700; font-size:0.88rem;">
-    ⚠️ আপনি বর্তমানে অফলাইনে আছেন। ক্যাশ করা মডিউল ও স্থানীয় ডেটা দেখা যাবে।
-  </div>
+  <div id="pwaStatusAndQuickCopyBar" class="section-block" style="margin-top:4px;">
+    <div id="offlineNetworkBanner" style="display:none; background:#fef2f2; border:1.5px solid #dc2626; color:#7f1d1d; padding:10px 14px; border-radius:12px; font-weight:700; font-size:0.88rem; margin-bottom:10px;">
+      ⚠️ আপনি বর্তমানে অফলাইনে আছেন (PWABuilder APK / ব্রাউজার)। সংরক্ষিত তথ্য দেখা যাবে, তবে অনলাইন সিংক/ফর্মের জন্য ইন্টারনেট প্রয়োজন।
+    </div>
 
-  <div class="card" style="padding:14px 16px; background:#fffaf0; border:1.5px solid #e6c89c;">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
-      <div style="font-size:0.88rem; font-weight:800; color:#5d190b;">⚡ দ্রুত হেল্পলাইন ও পেমেন্ট কপি:</div>
-      <div class="action-btn-group" style="margin-top:0;">
-        <button type="button" data-copy-payload="01711369035" class="copy-msg-btn">📞 নম্বর কপি (01711369035)</button>
-        <button type="button" data-copy-payload="https://jagannathsebangan.vercel.app" class="tg-approve-btn">🌐 মূল পোর্টাল লিংক কপি</button>
-        <button type="button" data-copy-payload="SREE JAGANNATH SEBANGON | Merchant/Phone: 01711369035 | Bangla QR: IFIC Bank PLC" class="wa-send-btn">💳 পেমেন্ট তথ্য কপি</button>
+    <div id="pwaUpdateBanner" style="display:none; background:#ecfdf5; border:1.5px solid #15803d; color:#14532d; padding:10px 14px; border-radius:12px; font-weight:700; font-size:0.88rem; margin-bottom:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+      <span>🔄 পোর্টালের নতুন আপডেট পাওয়া গেছে!</span>
+      <button type="button" id="reloadForUpdateBtn" class="copy-msg-btn" style="padding:6px 12px; font-size:0.82rem;">এখনই রিফ্রেশ করুন</button>
+    </div>
+
+    <div class="card" style="padding:14px 16px; background:#fffaf0; border:1.5px solid #e6c89c;">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="font-size:0.88rem; font-weight:800; color:#5d190b;">
+          ⚡ দ্রুত হেল্পলাইন ও পেমেন্ট কপি:
+        </div>
+        <div class="action-btn-group" style="margin-top:0;">
+          <button type="button" data-copy-payload="01711369035" class="copy-msg-btn" style="padding:6px 12px; font-size:0.8rem;">
+            📞 নম্বর কপি (01711369035)
+          </button>
+          <button type="button" data-copy-payload="https://jagannathsebangan.vercel.app" class="tg-approve-btn" style="padding:6px 12px; font-size:0.8rem;">
+            🌐 পোর্টাল লিংক কপি
+          </button>
+          <button type="button" data-copy-payload="SREE JAGANNATH SEBANGON | Merchant/Phone: 01711369035 | Bangla QR: IFIC Bank PLC | Portal: https://jagannathsebangan.vercel.app" class="wa-send-btn" style="padding:6px 12px; font-size:0.8rem;">
+            💳 পেমেন্ট তথ্য কপি
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -244,6 +259,54 @@ main.hub-main {
 <script>
 (function () {
   "use strict";
+
+  const offBanner = document.getElementById("offlineNetworkBanner");
+  const updBanner = document.getElementById("pwaUpdateBanner");
+  const reloadBtn = document.getElementById("reloadForUpdateBtn");
+
+  function syncOnlineStatus() {
+    if (!offBanner) return;
+    offBanner.style.display = navigator.onLine === false ? "block" : "none";
+  }
+
+  window.addEventListener("online", syncOnlineStatus);
+  window.addEventListener("offline", syncOnlineStatus);
+  syncOnlineStatus();
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./service-worker.js").then((reg) => {
+      if (!reg) return;
+      if (reg.waiting && updBanner) updBanner.style.display = "flex";
+      reg.addEventListener("updatefound", () => {
+        const nw = reg.installing;
+        if (!nw) return;
+        nw.addEventListener("statechange", () => {
+          if (nw.state === "installed" && navigator.serviceWorker.controller && updBanner) {
+            updBanner.style.display = "flex";
+          }
+        });
+      });
+    }).catch(() => {});
+  }
+
+  if (reloadBtn) {
+    reloadBtn.addEventListener("click", () => window.location.reload());
+  }
+
+  document.querySelectorAll("[data-copy-payload]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.getAttribute("data-copy-payload") || "";
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = "✓ কপি হয়েছে";
+        setTimeout(() => { btn.textContent = orig; }, 1800);
+      } catch (_) {
+        alert(txt);
+      }
+    });
+  });
+
   const container = document.getElementById("modulePreviewContainer");
   const frame = document.getElementById("modulePreviewFrame");
   const titleEl = document.getElementById("modulePreviewTitle");
@@ -253,7 +316,6 @@ main.hub-main {
   const importInput = document.getElementById("importAllJsonInput");
   const statusEl = document.getElementById("jsonBackupStatusText");
   const localeBadge = document.getElementById("intlLocaleBadge");
-  const offBanner = document.getElementById("offlineNetworkBanner");
 
   const STORAGE_KEYS = [
     "sebangan_custom_accounts_v1",
@@ -273,27 +335,6 @@ main.hub-main {
       localeBadge.textContent = `🌍 ${tz} • ${lang}`;
     } catch (_) {}
   }
-
-  function syncOnline() {
-    if (offBanner) offBanner.style.display = navigator.onLine === false ? "block" : "none";
-  }
-  window.addEventListener("online", syncOnline);
-  window.addEventListener("offline", syncOnline);
-  syncOnline();
-
-  document.querySelectorAll("[data-copy-payload]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const txt = btn.getAttribute("data-copy-payload") || "";
-      const orig = btn.textContent;
-      try {
-        await navigator.clipboard.writeText(txt);
-        btn.textContent = "✓ কপি হয়েছে";
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      } catch (_) {
-        alert(txt);
-      }
-    });
-  });
 
   document.querySelectorAll("[data-preview-mod]").forEach((btn) => {
     btn.addEventListener("click", () => {

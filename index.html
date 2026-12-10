@@ -1,1 +1,378 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>টেস্ট পোর্টাল ও কন্ট্রোল সেন্টার • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+header.hub-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 16px 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.hub-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.hub-title { font-size: 1.3rem; font-weight: 800; }
+.hub-sub { font-size: 0.85rem; color: #fde68a; }
+.badge-tag {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+main.hub-main {
+  max-width: 1160px;
+  margin: 20px auto 44px;
+  padding: 0 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.card-title { font-size: 1.18rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 12px; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.info-box {
+  background: #ffffff;
+  border: 1px solid #ead7c3;
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.mod-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 8px;
+}
+.sector-option-link {
+  text-decoration: none;
+  background: #ffffff;
+  border: 1.5px solid #e6c89c;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: var(--primary-dark);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.sector-option-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: #fffaf0;
+}
+.sector-option-sub { font-size: 0.76rem; font-weight: 600; color: var(--text-muted); }
+.action-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  align-items: center;
+}
+.btn-act, .copy-msg-btn, .tg-approve-btn, .wa-send-btn, .sms-send-btn, .close-btn {
+  text-decoration: none;
+  border: none;
+  border-radius: 9px;
+  padding: 8px 13px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.copy-msg-btn { background: var(--primary); }
+.tg-approve-btn { background: #0284c7; }
+.wa-send-btn { background: #16a34a; }
+.sms-send-btn { background: var(--accent); color: #291711; }
+.close-btn { background: var(--danger); }
+</style>
+</head>
+<body>
+<header class="hub-header">
+  <div class="hub-inner">
+    <div>
+      <div class="hub-title">🕉️ শ্রী শ্রী জগন্নাথ সেবাঙ্গন — টেস্ট পোর্টাল হাব</div>
+      <div class="hub-sub">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্বতন্ত্র মডিউল পরীক্ষা ও যাচাই পরিবেশ</div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:6px;">
+      <span class="badge-tag">🧪 Staging / Test Mode</span>
+      <span id="intlLocaleBadge" class="badge-tag">🌍 Asia/Dhaka • bn-BD</span>
+    </div>
+  </div>
+</header>
 
+<main class="hub-main">
+  <div id="offlineNetworkBanner" style="display:none; background:#fef2f2; border:1.5px solid #dc2626; color:#7f1d1d; padding:10px 14px; border-radius:12px; font-weight:700; font-size:0.88rem;">
+    ⚠️ আপনি বর্তমানে অফলাইনে আছেন। ক্যাশ করা মডিউল ও স্থানীয় ডেটা দেখা যাবে।
+  </div>
+
+  <div class="card" style="padding:14px 16px; background:#fffaf0; border:1.5px solid #e6c89c;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+      <div style="font-size:0.88rem; font-weight:800; color:#5d190b;">⚡ দ্রুত হেল্পলাইন ও পেমেন্ট কপি:</div>
+      <div class="action-btn-group" style="margin-top:0;">
+        <button type="button" data-copy-payload="01711369035" class="copy-msg-btn">📞 নম্বর কপি (01711369035)</button>
+        <button type="button" data-copy-payload="https://jagannathsebangan.vercel.app" class="tg-approve-btn">🌐 মূল পোর্টাল লিংক কপি</button>
+        <button type="button" data-copy-payload="SREE JAGANNATH SEBANGON | Merchant/Phone: 01711369035 | Bangla QR: IFIC Bank PLC" class="wa-send-btn">💳 পেমেন্ট তথ্য কপি</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="modular-test-controller" class="card" style="border:2px solid #d97706; background:linear-gradient(135deg,#fffdf7 0%,#fef3c7 100%);">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+      <div>
+        <h1 class="card-title" style="margin-bottom:2px;">🧩 মডিউলার কন্ট্রোল সেন্টার (১১টি টেস্ট মডিউল ও প্রিভিউ)</h1>
+        <p class="card-desc" style="margin-bottom:0;">
+          প্রতিটি মডিউল আলাদা পেজে খুলুন অথবা নিচে ইন-পেজ প্রিভিউতে পরীক্ষা করুন। সন্তুষ্ট হলে চূড়ান্তভাবে মূল সাইটে রূপান্তর করুন।
+        </p>
+      </div>
+      <span class="badge-tag">✓ 11 Test Modules Ready</span>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-box">
+        <div style="font-size:0.78rem; font-weight:700; color:#6b5349;">🛡️ নিরাপদ পরীক্ষা পরিবেশ</div>
+        <div style="font-size:0.86rem; font-weight:800; color:#15803d; margin-top:2px;">মূল লাইভ ওয়েবসাইট সম্পূর্ণ অক্ষত</div>
+      </div>
+      <div class="info-box">
+        <div style="font-size:0.78rem; font-weight:700; color:#6b5349;">💾 JSON ব্যাকআপ ও রিস্টোর</div>
+        <div style="font-size:0.86rem; font-weight:800; color:#5d190b; margin-top:2px;">সব মডিউলের ডেটা সংরক্ষণ ও স্থানান্তরযোগ্য</div>
+      </div>
+      <div class="info-box">
+        <div style="font-size:0.78rem; font-weight:700; color:#6b5349;">📲 PWA ও APK উপযোগী</div>
+        <div style="font-size:0.86rem; font-weight:800; color:#5d190b; margin-top:2px;">মোবাইল ও ডেস্কটপ উভয় স্ক্রিনে মানানসই</div>
+      </div>
+    </div>
+
+    <div class="mod-grid">
+      <a href="general-test.html" class="sector-option-link"><span>🏛️ general-test.html</span><span class="sector-option-sub">জেনারেল পরিচিতি</span></a>
+      <a href="booking-test.html" class="sector-option-link"><span>📅 booking-test.html</span><span class="sector-option-sub">বুকিং সিস্টেম</span></a>
+      <a href="donation-test.html" class="sector-option-link"><span>💝 donation-test.html</span><span class="sector-option-sub">অনলাইন ডোনেশন</span></a>
+      <a href="committee-test.html" class="sector-option-link"><span>👥 committee-test.html</span><span class="sector-option-sub">পরিচালনা পর্ষদ</span></a>
+      <a href="accounts-test.html" class="sector-option-link"><span>📊 accounts-test.html</span><span class="sector-option-sub">আয়-ব্যয় হিসাব</span></a>
+      <a href="private-test.html" class="sector-option-link"><span>🔔 private-test.html</span><span class="sector-option-sub">ব্যক্তিগত এলার্ম</span></a>
+      <a href="festival-test.html" class="sector-option-link"><span>🎉 festival-test.html</span><span class="sector-option-sub">উৎসব নিমন্ত্রণ ও প্রচার</span></a>
+      <a href="seva-roster-test.html" class="sector-option-link"><span>🪔 seva-roster-test.html</span><span class="sector-option-sub">সেবা ও ভোগ রোস্টার</span></a>
+      <a href="members-test.html" class="sector-option-link"><span>📋 members-test.html</span><span class="sector-option-sub">সদস্য ও চাঁদা ট্র্যাকার</span></a>
+      <a href="notice-test.html" class="sector-option-link"><span>📢 notice-test.html</span><span class="sector-option-sub">নোটিশ ও রেজুলেশন</span></a>
+      <a href="media-hub-test.html" class="sector-option-link"><span>🎬 media-hub-test.html</span><span class="sector-option-sub">কীর্তন, পাঠ ও রিলস</span></a>
+      <a href="https://jagannathsebangan.vercel.app/panjika.html" target="_blank" rel="noopener" class="sector-option-link"><span>📖 panjika.html</span><span class="sector-option-sub">বৈষ্ণবীয় পঞ্জিকা</span></a>
+    </div>
+
+    <div class="action-btn-group">
+      <button type="button" data-preview-mod="general-test.html" class="copy-msg-btn">👁️ জেনারেল</button>
+      <button type="button" data-preview-mod="booking-test.html" class="tg-approve-btn">👁️ বুকিং</button>
+      <button type="button" data-preview-mod="donation-test.html" class="wa-send-btn">👁️ ডোনেশন</button>
+      <button type="button" data-preview-mod="committee-test.html" class="sms-send-btn">👁️ পর্ষদ</button>
+      <button type="button" data-preview-mod="accounts-test.html" class="copy-msg-btn">👁️ আয়-ব্যয়</button>
+      <button type="button" data-preview-mod="private-test.html" class="tg-approve-btn">👁️ এলার্ম</button>
+      <button type="button" data-preview-mod="festival-test.html" class="wa-send-btn">👁️ উৎসব</button>
+      <button type="button" data-preview-mod="seva-roster-test.html" class="copy-msg-btn">👁️ সেবা রোস্টার</button>
+      <button type="button" data-preview-mod="members-test.html" class="tg-approve-btn">👁️ সদস্য ও চাঁদা</button>
+      <button type="button" data-preview-mod="notice-test.html" class="wa-send-btn">👁️ নোটিশ</button>
+      <button type="button" data-preview-mod="media-hub-test.html" class="sms-send-btn">👁️ মিডিয়া হাব</button>
+    </div>
+
+    <div class="action-btn-group" style="margin-top:10px; padding-top:10px; border-top:1px dashed #d97706;">
+      <button type="button" id="exportAllJsonBtn" class="copy-msg-btn" style="background:#15803d;">⬇️ JSON ব্যাকআপ ডাউনলোড</button>
+      <label for="importAllJsonInput" class="tg-approve-btn" style="background:#0284c7; cursor:pointer; margin:0;">⬆️ JSON রিস্টোর করুন</label>
+      <input type="file" id="importAllJsonInput" accept="application/json,.json" style="display:none;" />
+      <button type="button" data-frame-height="460px" class="wa-send-btn" style="padding:7px 12px; font-size:0.82rem;">📐 ছোট ভিউ</button>
+      <button type="button" data-frame-height="680px" class="sms-send-btn" style="padding:7px 12px; font-size:0.82rem;">📐 মাঝারি ভিউ</button>
+      <button type="button" data-frame-height="920px" class="copy-msg-btn" style="padding:7px 12px; font-size:0.82rem;">📐 বড় ভিউ</button>
+      <button type="button" id="closeModulePreviewBtn" class="close-btn" style="display:none;">✕ প্রিভিউ বন্ধ করুন</button>
+    </div>
+    <div id="jsonBackupStatusText" style="font-size:0.8rem; color:#5d190b; font-weight:700; margin-top:6px;"></div>
+
+    <div id="modulePreviewContainer" style="display:none; margin-top:14px; border:2px solid #5d190b; border-radius:14px; overflow:hidden; background:#fff;">
+      <div style="background:#5d190b; color:#fffbeb; padding:8px 14px; font-size:0.84rem; font-weight:700; display:flex; justify-content:space-between; align-items:center;">
+        <span id="modulePreviewTitle">মডিউল প্রিভিউ</span>
+        <a id="modulePreviewOpenNewTab" href="#" style="color:#fde68a; text-decoration:underline;">পূর্ণ পেজে খুলুন ↗</a>
+      </div>
+      <iframe id="modulePreviewFrame" src="" style="width:100%; height:680px; border:0; display:block;" title="মডিউল প্রিভিউ"></iframe>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const container = document.getElementById("modulePreviewContainer");
+  const frame = document.getElementById("modulePreviewFrame");
+  const titleEl = document.getElementById("modulePreviewTitle");
+  const linkEl = document.getElementById("modulePreviewOpenNewTab");
+  const closeBtn = document.getElementById("closeModulePreviewBtn");
+  const exportBtn = document.getElementById("exportAllJsonBtn");
+  const importInput = document.getElementById("importAllJsonInput");
+  const statusEl = document.getElementById("jsonBackupStatusText");
+  const localeBadge = document.getElementById("intlLocaleBadge");
+  const offBanner = document.getElementById("offlineNetworkBanner");
+
+  const STORAGE_KEYS = [
+    "sebangan_custom_accounts_v1",
+    "sebangan_personal_programs_v1",
+    "sebangan_bookings_test_v1",
+    "sebangan_festival_promos_v1",
+    "sebangan_seva_roster_v1",
+    "sebangan_members_tracker_v1",
+    "sebangan_notices_board_v1",
+    "sebangan_media_hub_v1"
+  ];
+
+  if (localeBadge) {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "Asia/Dhaka";
+      const lang = navigator.language || "bn-BD";
+      localeBadge.textContent = `🌍 ${tz} • ${lang}`;
+    } catch (_) {}
+  }
+
+  function syncOnline() {
+    if (offBanner) offBanner.style.display = navigator.onLine === false ? "block" : "none";
+  }
+  window.addEventListener("online", syncOnline);
+  window.addEventListener("offline", syncOnline);
+  syncOnline();
+
+  document.querySelectorAll("[data-copy-payload]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const txt = btn.getAttribute("data-copy-payload") || "";
+      const orig = btn.textContent;
+      try {
+        await navigator.clipboard.writeText(txt);
+        btn.textContent = "✓ কপি হয়েছে";
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch (_) {
+        alert(txt);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-preview-mod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const mod = btn.getAttribute("data-preview-mod");
+      if (!mod || !container || !frame) return;
+      frame.src = mod;
+      if (titleEl) titleEl.textContent = "সক্রিয় মডিউল: " + mod;
+      if (linkEl) linkEl.href = mod;
+      if (closeBtn) closeBtn.style.display = "inline-flex";
+      container.style.display = "block";
+      container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  });
+
+  document.querySelectorAll("[data-frame-height]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const h = btn.getAttribute("data-frame-height") || "680px";
+      if (frame) frame.style.height = h;
+      if (statusEl) statusEl.textContent = `📐 প্রিভিউ ফ্রেমের উচ্চতা: ${h}`;
+    });
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", () => {
+      if (frame) frame.src = "";
+      if (container) container.style.display = "none";
+      closeBtn.style.display = "none";
+    });
+  }
+
+  if (exportBtn) {
+    exportBtn.addEventListener("click", () => {
+      const bundle = { portal: "Sri Sri Jagannath Sebangan Test", exportedAt: new Date().toISOString(), data: {} };
+      STORAGE_KEYS.forEach((k) => {
+        try {
+          const raw = localStorage.getItem(k);
+          if (raw !== null) bundle.data[k] = JSON.parse(raw);
+        } catch (_) {}
+      });
+      const blob = new Blob([JSON.stringify(bundle, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sebangan-test-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      if (statusEl) statusEl.textContent = "✓ JSON ব্যাকআপ ফাইল ডাউনলোড হয়েছে!";
+    });
+  }
+
+  if (importInput) {
+    importInput.addEventListener("change", () => {
+      const file = importInput.files && importInput.files[0] ? importInput.files[0] : null;
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const payload = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+          let count = 0;
+          Object.keys(payload || {}).forEach((k) => {
+            if (STORAGE_KEYS.includes(k)) {
+              localStorage.setItem(k, JSON.stringify(payload[k]));
+              count++;
+            }
+          });
+          if (statusEl) statusEl.textContent = `✓ ${count}টি সেকশনের ডেটা রিস্টোর হয়েছে!`;
+          alert(`✓ ${count}টি সেকশনের ডেটা রিস্টোর সম্পন্ন হয়েছে।`);
+        } catch (_) {
+          if (statusEl) statusEl.textContent = "✕ সঠিক JSON ফাইল নির্বাচন করুন।";
+        }
+        importInput.value = "";
+      };
+      reader.readAsText(file);
+    });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,1 +1,258 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>জরুরি নোটিশ ও সভা রেজুলেশন বোর্ড • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-green { background: var(--success); }
+.btn-red { background: var(--danger); }
+.notice-card {
+  background: #fffaf0;
+  border: 1.5px solid #e6c89c;
+  border-left: 5px solid var(--primary);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.notice-card.urgent {
+  border-left-color: var(--danger);
+  background: #fef2f2;
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">📢 জরুরি নোটিশ ও সভা রেজুলেশন বোর্ড</div>
+      <div class="mod-sub">পরিচালনা পর্ষদ ঘোষণা ও রেজুলেশন • notice-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="seva-roster-test.html" class="mod-link">🪔 সেবা রোস্টার</a>
+      <a href="members-test.html" class="mod-link">📋 সদস্য ও চাঁদা</a>
+      <a href="notice-test.html" class="mod-link active">📢 নোটিশ বোর্ড</a>
+      <a href="media-hub-test.html" class="mod-link">🎬 মিডিয়া হাব</a>
+      <a href="festival-test.html" class="mod-link">🎉 উৎসব</a>
+      <a href="https://jagannathsebangan.vercel.app/panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:4px;">
+      📢 জরুরি নোটিশ ও সভা রেজুলেশন বোর্ড
+    </h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      পরিচালনা পর্ষদের সভা, রেজুলেশন বা জরুরি ঘোষণা প্রকাশ করুন।
+    </p>
+
+    <form id="noticeForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="nType">ধরন *</label>
+          <select id="nType">
+            <option value="জরুরি নোটিশ">জরুরি নোটিশ</option>
+            <option value="সভা রেজুলেশন">সভা রেজুলেশন</option>
+            <option value="উৎসব ও সেবা ঘোষণা">উৎসব ও সেবা ঘোষণা</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="nTitle">শিরোনাম *</label>
+          <input type="text" id="nTitle" required placeholder="যেমন: সাধারণ সভা ও উন্নয়ন রেজুলেশন" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="nBody">বিস্তারিত নোটিশ বা রেজুলেশন *</label>
+        <textarea id="nBody" rows="3" required placeholder="এখানে বিস্তারিত লিখুন..."></textarea>
+      </div>
+      <button type="submit" class="btn btn-green">📌 নোটিশ প্রকাশ করুন</button>
+    </form>
+
+    <div id="noticeList" style="margin-top:16px; display:flex; flex-direction:column; gap:12px;"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const KEY = "sebangan_notices_board_v1";
+  const DEFAULTS = [
+    {
+      id: "n-1",
+      type: "সভা রেজুলেশন",
+      title: "সেবাঙ্গনের সেবা কার্যক্রম ও হিসাব স্বচ্ছতা রেজুলেশন",
+      body: "পরিচালনা পর্ষদ, উপদেষ্টা পরিষদ ও ভক্তবৃন্দের সমন্বয়ে নিত্য পূজা, মহাপ্রসাদ বিতরণ এবং খাতওয়ারী আয়-ব্যয় হিসাব সংরক্ষণ অব্যাহত রাখার সিদ্ধান্ত গৃহীত হয়েছে।",
+      date: "১০ ডিসেম্বর ২০২৬"
+    }
+  ];
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const arr = raw ? JSON.parse(raw) : null;
+      return Array.isArray(arr) && arr.length ? arr : DEFAULTS.slice();
+    } catch (_) {
+      return DEFAULTS.slice();
+    }
+  }
+  function save(arr) {
+    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function render() {
+    const items = load();
+    const list = document.getElementById("noticeList");
+    list.innerHTML = items
+      .map((n) => {
+        const isUrgent = n.type === "জরুরি নোটিশ";
+        return `
+          <div class="notice-card ${isUrgent ? "urgent" : ""}">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge">${esc(n.type)}</span>
+              <span style="font-size:0.78rem; color:var(--text-muted);">${esc(n.date || "")}</span>
+            </div>
+            <div style="font-size:1.08rem; font-weight:800; color:var(--primary-dark); margin-top:6px;">${esc(n.title)}</div>
+            <div style="font-size:0.92rem; color:var(--text-main); margin-top:6px; white-space:pre-line;">${esc(n.body)}</div>
+            <div style="margin-top:10px;">
+              <button type="button" data-del="${esc(n.id)}" class="btn btn-red">মুছুন</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    list.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        save(load().filter((x) => x.id !== btn.getAttribute("data-del")));
+        render();
+      });
+    });
+  }
+
+  document.getElementById("noticeForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rec = {
+      id: "n-" + Date.now(),
+      type: document.getElementById("nType").value,
+      title: document.getElementById("nTitle").value.trim(),
+      body: document.getElementById("nBody").value.trim(),
+      date: new Date().toLocaleDateString("bn-BD")
+    };
+    if (!rec.title || !rec.body) return;
+    const arr = load();
+    arr.unshift(rec);
+    save(arr);
+    render();
+    e.target.reset();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

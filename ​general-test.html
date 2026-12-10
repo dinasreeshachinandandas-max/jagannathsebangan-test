@@ -1,1 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>জেনারেল মডিউল • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --bg-cream: #fffdf7;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main { max-width: 1040px; margin: 20px auto 40px; padding: 0 16px; display: flex; flex-direction: column; gap: 18px; }
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+h1, h2, h3 { color: var(--primary-dark); }
+.seva-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.seva-list li {
+  background: #fffaf0;
+  border: 1px solid #f3e2c7;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.btn {
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: var(--primary); color: #fffbeb; }
+.btn-green { background: #15803d; color: #fff; }
+.btn-amber { background: #d97706; color: #291711; }
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">🏛️ জেনারেল মডিউল • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</div>
+      <div class="mod-sub">উত্তর সাহাপুর, সেনবাগ, নোয়াখালী • স্থাপিত: ১৩৮০ বঙ্গাব্দ</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link active">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <span class="badge">✓ স্বতন্ত্র মডিউল: general-test.html</span>
+    <h1 style="font-size:1.45rem; font-weight:800; margin-top:8px;">
+      শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ
+    </h1>
+    <p style="color:var(--text-muted); font-size:0.92rem; margin-top:4px;">
+      শ্রীধাম বৃন্দাবনস্থিত পবিত্র কেশীঘাট শ্রী শ্রী রাধা মুরারী মোহন কুঞ্জ-এর শাখা মন্দির এবং আন্তর্জাতিক শ্রী শ্রী রাধা মুরারী মোহন সেবা সংঘ কর্তৃক পরিচালিত পবিত্র তীর্থপীঠ।
+    </p>
+    <div style="margin-top:14px; font-size:0.95rem; display:flex; flex-direction:column; gap:10px;">
+      <p>
+        বাংলা <strong>১৩৮০ বঙ্গাব্দে</strong> ভক্তবৃন্দের ঐকান্তিক শ্রদ্ধা, ভক্তি ও ভালোবাসায় এই সেবাঙ্গনের ভিত্তি স্থাপিত হয়। পরবর্তীতে শ্রীধাম বৃন্দাবনের সাথে যুক্ত হয়ে এর আধ্যাত্মিক ও সেবামূলক পরিধি আরও সমৃদ্ধ রূপ লাভ করে।
+      </p>
+      <ul class="seva-list">
+        <li>🪔 <strong>নিত্য পূজা ও ভোগ সেবা:</strong> শ্রী শ্রী জগন্নাথ দেব, রাধা-কৃষ্ণ এবং গৌর-নিত্যানন্দ মহাপ্রভুর নিয়মিত আরতি, ভোগ নিবেদন ও অর্চনা।</li>
+        <li>🍲 <strong>মহাপ্রসাদ বিতরণ:</strong> বিশেষ তিথি, উৎসব ও ধর্মীয় অনুষ্ঠানে আগত ভক্ত ও দর্শনার্থীদের মাঝে মহাপ্রসাদ পরিবেশন।</li>
+        <li>🎶 <strong>হরিনাম সংকীর্তন ও ধর্মীয় শিক্ষা:</strong> ভাগবত পাঠ, কীর্তন আসর ও সনাতন মূল্যবোধ চর্চার আয়োজন।</li>
+        <li>🤝 <strong>মানবিক ও সামাজিক কল্যাণ:</strong> অসহায়, দুস্থ ও বিপদগ্রস্ত মানুষের পাশে দাঁড়ানো এবং সামাজিক সম্প্রীতি রক্ষা।</li>
+      </ul>
+    </div>
+
+    <div class="btn-row">
+      <button type="button" id="speakGeneralBtn" class="btn btn-green">🔊 পরিচিতি অডিও শুনুন</button>
+      <a href="booking-test.html" class="btn btn-primary">📅 বুকিং সিস্টেমে যান</a>
+      <a href="donation-test.html" class="btn btn-amber">💝 অনুদান ও Bangla QR</a>
+      <a href="index.html#temple-history-section" class="btn btn-primary">🏠 মূল পোর্টালে দেখুন</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const btn = document.getElementById("speakGeneralBtn");
+  const text = "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ, উত্তর সাহাপুর, সেনবাগ, নোয়াখালী। স্থাপিত ১৩৮০ বঙ্গাব্দ। নিত্য পূজা, ভোগ, মহাপ্রসাদ বিতরণ, হরিনাম সংকীর্তন ও মানবিক সেবায় নিবেদিত পবিত্র সেবাঙ্গন।";
+  if (btn) {
+    btn.addEventListener("click", () => {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = "bn-BD";
+        window.speechSynthesis.speak(u);
+      } else {
+        alert(text);
+      }
+    });
+  }
+})();
+</script>
+</body>
+</html>

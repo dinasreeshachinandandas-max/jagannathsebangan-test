@@ -1,1 +1,465 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>উৎসব ও বাৎসরিক আয়-ব্যয় হিসাব • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1120px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.pin-panel {
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.status-pill {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.pill-locked { background: var(--primary); color: #fde68a; }
+.pill-unlocked { background: var(--success); color: #ffffff; }
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+@media (min-width: 768px) {
+  .summary-grid { grid-template-columns: repeat(3, 1fr); }
+}
+.sum-box {
+  border-radius: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-soft);
+}
+.sum-inc { background: #f0fdf4; border-color: #86efac; color: #14532d; }
+.sum-exp { background: #fef2f2; border-color: #fca5a5; color: #7f1d1d; }
+.sum-bal { background: #fffbeb; border-color: #fcd34d; color: #451a03; }
+.sum-val { font-size: 1.35rem; font-weight: 800; margin-top: 4px; }
+.tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: #fffaf0;
+  color: var(--primary);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fffbeb;
+  border-color: var(--primary);
+}
+.entry-box {
+  background: #fffaf0;
+  border: 1.5px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 16px;
+  display: none;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-green { background: var(--success); }
+.btn-red { background: var(--danger); }
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  max-height: 480px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+th {
+  background: var(--primary);
+  color: #fffbeb;
+  padding: 10px 12px;
+  position: sticky;
+  top: 0;
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f1e4d6;
+}
+tr:nth-child(even) { background: #fffcf5; }
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">📊 উৎসব ও বাৎসরিক আয়-ব্যয় হিসাব মডিউল</div>
+      <div class="mod-sub">প্রতিষ্ঠা বার্ষিকী, হরিদাস নির্যাণ, অন্নকূট, রথযাত্রা ও বাৎসরিক হিসাব • accounts-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link active">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <div class="pin-panel">
+      <div>
+        <span id="authBadge" class="status-pill pill-locked">🔒 সাধারণ দর্শক মোড (শুধুমাত্র দেখার অনুমতি)</span>
+        <div id="authHint" style="font-size:0.8rem; color:#6b5349; margin-top:4px;">
+          নতুন আয় বা ব্যয় যুক্ত করতে অনুমোদিত পরিচালনা পর্ষদ PIN দিন।
+        </div>
+      </div>
+      <div id="lockFormRow" style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <input type="password" id="pinInp" placeholder="PIN লিখুন" style="width:165px;" />
+        <button type="button" id="unlockBtn" class="btn btn-green">🔓 আনলক</button>
+      </div>
+      <div id="unlockRow" style="display:none;">
+        <button type="button" id="lockBtn" class="btn btn-red">🔒 লক করুন</button>
+      </div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="sum-box sum-inc">
+        <div style="font-size:0.82rem; font-weight:700;">মোট আয় (Total Income)</div>
+        <div id="sumIncome" class="sum-val">৳ ০</div>
+      </div>
+      <div class="sum-box sum-exp">
+        <div style="font-size:0.82rem; font-weight:700;">মোট ব্যয় (Total Expense)</div>
+        <div id="sumExpense" class="sum-val">৳ ০</div>
+      </div>
+      <div class="sum-box sum-bal">
+        <div style="font-size:0.82rem; font-weight:700;">বর্তমান স্থিতি / ব্যালেন্স</div>
+        <div id="sumBalance" class="sum-val">৳ ০</div>
+      </div>
+    </div>
+
+    <div class="tab-row" id="sectorTabs">
+      <button type="button" class="tab-btn active" data-sec="ALL">সব খাত (All)</button>
+      <button type="button" class="tab-btn" data-sec="প্রতিষ্ঠা বার্ষিকী">প্রতিষ্ঠা বার্ষিকী</button>
+      <button type="button" class="tab-btn" data-sec="হরিদাস নির্যাণ">হরিদাস নির্যাণ</button>
+      <button type="button" class="tab-btn" data-sec="অন্নকূট">অন্নকূট</button>
+      <button type="button" class="tab-btn" data-sec="রথযাত্রা">রথযাত্রা</button>
+      <button type="button" class="tab-btn" data-sec="বাৎসরিক আয়-ব্যয়">বাৎসরিক আয়-ব্যয়</button>
+    </div>
+
+    <div id="entryBox" class="entry-box">
+      <h2 style="font-size:1.05rem; font-weight:800; color:var(--primary); margin-bottom:10px;">➕ নতুন আয় বা ব্যয় হিসাব যুক্ত করুন</h2>
+      <form id="accForm">
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fSector">খাত / উৎসব *</label>
+            <select id="fSector" required>
+              <option value="প্রতিষ্ঠা বার্ষিকী">প্রতিষ্ঠা বার্ষিকী</option>
+              <option value="হরিদাস নির্যাণ">হরিদাস নির্যাণ</option>
+              <option value="অন্নকূট">অন্নকূট</option>
+              <option value="রথযাত্রা">রথযাত্রা</option>
+              <option value="বাৎসরিক আয়-ব্যয়">বাৎসরিক আয়-ব্যয়</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="fType">ধরন *</label>
+            <select id="fType" required>
+              <option value="আয়">আয় (Income)</option>
+              <option value="ব্যয়">ব্যয় (Expense)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fTitle">বিবরণ *</label>
+            <input type="text" id="fTitle" required placeholder="যেমন: মহাপ্রসাদ সামগ্রী / ভক্ত অনুদান" />
+          </div>
+          <div class="form-group">
+            <label for="fAmount">পরিমাণ (BDT) *</label>
+            <input type="number" id="fAmount" min="1" step="any" required placeholder="যেমন: 5000" />
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label for="fDate">তারিখ *</label>
+            <input type="date" id="fDate" required />
+          </div>
+          <div class="form-group">
+            <label for="fNote">নোট / ভাউচার</label>
+            <input type="text" id="fNote" placeholder="ঐচ্ছিক তথ্য..." />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-green">💾 হিসাব সংরক্ষণ করুন</button>
+      </form>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>তারিখ</th>
+            <th>খাত / উৎসব</th>
+            <th>ধরন</th>
+            <th>বিবরণ</th>
+            <th>পরিমাণ (৳)</th>
+            <th>নোট</th>
+          </tr>
+        </thead>
+        <tbody id="accBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const STORAGE_KEY = "sebangan_custom_accounts_v1";
+  const SESSION_KEY = "sebangan_admin_unlocked_v1";
+  const DEFAULT_DATA = [
+    { id: "acc-1", date: "2026-08-28", sector: "প্রতিষ্ঠা বার্ষিকী", type: "আয়", title: "প্রতিষ্ঠা বার্ষিকী ও সম্মেলন ভক্ত অনুদান", amount: 45000, note: "রসিদ ব্যাচ ০১" },
+    { id: "acc-2", date: "2026-08-29", sector: "প্রতিষ্ঠা বার্ষিকী", type: "ব্যয়", title: "মহাপ্রসাদ আয়োজন ও প্যান্ডেল/সাউন্ড সেবা", amount: 28500, note: "ভাউচার ১০১" },
+    { id: "acc-3", date: "2026-09-10", sector: "হরিদাস নির্যাণ", type: "আয়", title: "শ্রীল হরিদাস ঠাকুর নির্যাণ মহোৎসব তহবিল", amount: 18000, note: "ভক্ত দানের সংগ্রহ" },
+    { id: "acc-4", date: "2026-09-11", sector: "হরিদাস নির্যাণ", type: "ব্যয়", title: "নাম-সংকীর্তন ও প্রসাদ বিতরণ", amount: 12000, note: "ভাউচার ১০২" },
+    { id: "acc-5", date: "2026-11-05", sector: "অন্নকূট", type: "আয়", title: "অন্নকূট মহোৎসব ভোগ ও অনুদান", amount: 32000, note: "শরৎকালীন উৎসব" },
+    { id: "acc-6", date: "2026-11-06", sector: "অন্নকূট", type: "ব্যয়", title: "অন্নকূট ভোগ সামগ্রী ও প্রসাদ পরিবেশন", amount: 21500, note: "ভাউচার ১০৩" },
+    { id: "acc-7", date: "2026-07-16", sector: "রথযাত্রা", type: "আয়", title: "শ্রী শ্রী জগন্নাথ দেব রথযাত্রা অনুদান", amount: 55000, note: "রথ উৎসব সংগ্রহ" },
+    { id: "acc-8", date: "2026-07-17", sector: "রথযাত্রা", type: "ব্যয়", title: "রথ সাজসজ্জা, কীর্তন ও মহাপ্রসাদ", amount: 36000, note: "ভাউচার ১০৪" },
+    { id: "acc-9", date: "2026-12-01", sector: "বাৎসরিক আয়-ব্যয়", type: "আয়", title: "মাসিক/বাৎসরিক নিত্য সেবা ও অবকাঠামো তহবিল", amount: 65000, note: "বাৎসরিক সংকলন" },
+    { id: "acc-10", date: "2026-12-05", sector: "বাৎসরিক আয়-ব্যয়", type: "ব্যয়", title: "নিত্য ভোগ, বিদ্যুৎ ও রক্ষণাবেক্ষণ খরচ", amount: 34000, note: "বাৎসরিক ভাউচার" }
+  ];
+
+  let activeSector = "ALL";
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_DATA.slice();
+    } catch (_) {
+      return DEFAULT_DATA.slice();
+    }
+  }
+  function saveData(arr) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+  function isUnlocked() {
+    try { return sessionStorage.getItem(SESSION_KEY) === "1"; } catch (_) { return false; }
+  }
+  function setUnlocked(flag) {
+    try {
+      if (flag) sessionStorage.setItem(SESSION_KEY, "1");
+      else sessionStorage.removeItem(SESSION_KEY);
+    } catch (_) {}
+  }
+  function fmt(n) {
+    return "৳ " + (Number(n) || 0).toLocaleString("bn-BD", { maximumFractionDigits: 2 });
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function updateAuthUI() {
+    const ok = isUnlocked();
+    const badge = document.getElementById("authBadge");
+    badge.className = "status-pill " + (ok ? "pill-unlocked" : "pill-locked");
+    badge.textContent = ok ? "🔓 পরিচালনা পর্ষদ আনলকড (হিসাব যুক্ত করার অনুমতি সক্রিয়)" : "🔒 সাধারণ দর্শক মোড (শুধুমাত্র দেখার অনুমতি)";
+    document.getElementById("lockFormRow").style.display = ok ? "none" : "flex";
+    document.getElementById("unlockRow").style.display = ok ? "flex" : "none";
+    document.getElementById("entryBox").style.display = ok ? "block" : "none";
+  }
+
+  function render() {
+    const all = loadData();
+    const inc = all.filter((x) => x.type === "আয়").reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    const exp = all.filter((x) => x.type === "ব্যয়").reduce((s, x) => s + (Number(x.amount) || 0), 0);
+    document.getElementById("sumIncome").textContent = fmt(inc);
+    document.getElementById("sumExpense").textContent = fmt(exp);
+    document.getElementById("sumBalance").textContent = fmt(inc - exp);
+
+    const rows = activeSector === "ALL" ? all : all.filter((x) => x.sector === activeSector);
+    const body = document.getElementById("accBody");
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:16px;">এই খাতে কোনো হিসাব নেই।</td></tr>';
+      return;
+    }
+    body.innerHTML = rows
+      .map((r) => {
+        const isInc = r.type === "আয়";
+        const pill = isInc
+          ? "background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.78rem;"
+          : "background:#fee2e2; color:#991b1b; padding:2px 8px; border-radius:999px; font-weight:700; font-size:0.78rem;";
+        return `
+          <tr>
+            <td>${esc(r.date)}</td>
+            <td><strong>${esc(r.sector)}</strong></td>
+            <td><span style="${pill}">${esc(r.type)}</span></td>
+            <td>${esc(r.title)}</td>
+            <td style="font-weight:800;">${fmt(r.amount)}</td>
+            <td>${esc(r.note || "-")}</td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  document.getElementById("unlockBtn").addEventListener("click", () => {
+    const val = (document.getElementById("pinInp").value || "").trim();
+    if (val === "5250" || val === "5d190b5250") {
+      setUnlocked(true);
+      document.getElementById("pinInp").value = "";
+      document.getElementById("authHint").style.color = "#15803d";
+      document.getElementById("authHint").textContent = "✓ আনলক সফল হয়েছে!";
+      updateAuthUI();
+    } else {
+      document.getElementById("authHint").style.color = "#dc2626";
+      document.getElementById("authHint").textContent = "✕ ভুল PIN! সঠিক PIN দিন।";
+    }
+  });
+
+  document.getElementById("lockBtn").addEventListener("click", () => {
+    setUnlocked(false);
+    updateAuthUI();
+  });
+
+  document.querySelectorAll("#sectorTabs .tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#sectorTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeSector = btn.getAttribute("data-sec") || "ALL";
+      render();
+    });
+  });
+
+  const dateInp = document.getElementById("fDate");
+  if (dateInp) dateInp.value = new Date().toISOString().split("T")[0];
+
+  document.getElementById("accForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!isUnlocked()) return;
+    const item = {
+      id: "acc-" + Date.now(),
+      date: document.getElementById("fDate").value,
+      sector: document.getElementById("fSector").value,
+      type: document.getElementById("fType").value,
+      title: document.getElementById("fTitle").value.trim(),
+      amount: Number(document.getElementById("fAmount").value),
+      note: document.getElementById("fNote").value.trim()
+    };
+    if (!item.title || !item.amount || item.amount <= 0) return;
+    const list = loadData();
+    list.unshift(item);
+    saveData(list);
+    render();
+    e.target.reset();
+    if (dateInp) dateInp.value = new Date().toISOString().split("T")[0];
+  });
+
+  updateAuthUI();
+  render();
+})();
+</script>
+</body>
+</html>

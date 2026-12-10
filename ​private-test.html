@@ -1,1 +1,319 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ব্যক্তিগত প্রোগ্রাম ও এলার্ম ম্যানেজার • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 640px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-green { background: var(--success); }
+.btn-blue { background: #0284c7; }
+.btn-red { background: var(--danger); }
+.prog-item {
+  background: #fffaf0;
+  border: 1px solid #e6c89c;
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">🔔 ব্যক্তিগত প্রোগ্রাম ক্যালেন্ডার ও এলার্ম ম্যানেজার</div>
+      <div class="mod-sub">স্বতন্ত্র প্রোগ্রাম ও এলার্ম প্যানেল • private-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link active">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 style="font-size:1.22rem; font-weight:800; color:var(--primary); margin-bottom:4px;">
+      📅 ব্যক্তিগত প্রোগ্রাম ও এলার্ম সেট করুন
+    </h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      আপনার ব্যক্তিগত পূজা, একাদশী, সভা বা বিশেষ রিমাইন্ডার সেট করুন। নির্ধারিত সময় হলে এলার্ম বাজবে।
+    </p>
+
+    <form id="pForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="pTitle">প্রোগ্রাম বা এলার্মের নাম *</label>
+          <input type="text" id="pTitle" required placeholder="যেমন: একাদশী ব্রত / গীতা পাঠ / বিশেষ সেবা" />
+        </div>
+        <div class="form-group">
+          <label for="pDate">তারিখ *</label>
+          <input type="date" id="pDate" required />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="pTime">সময় *</label>
+          <input type="time" id="pTime" required />
+        </div>
+        <div class="form-group">
+          <label for="pCat">ক্যাটাগরি</label>
+          <select id="pCat">
+            <option value="ধর্মীয় অনুষ্ঠান">ধর্মীয় অনুষ্ঠান</option>
+            <option value="ব্যক্তিগত রিমাইন্ডার">ব্যক্তিগত রিমাইন্ডার</option>
+            <option value="মন্দির / সেবা প্রোগ্রাম">মন্দির / সেবা প্রোগ্রাম</option>
+            <option value="অনুশীলন / সভা">অনুশীলন / সভা</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="pNote">নোট (ঐচ্ছিক)</label>
+        <input type="text" id="pNote" placeholder="সংক্ষিপ্ত বিবরণ..." />
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-green">➕ এলার্ম যোগ করুন</button>
+        <button type="button" id="testBeepBtn" class="btn btn-blue">🔔 এলার্ম সাউন্ড টেস্ট</button>
+      </div>
+    </form>
+
+    <div id="pList" style="margin-top:16px; display:flex; flex-direction:column; gap:10px;"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const STORAGE_KEY = "sebangan_personal_programs_v1";
+  const form = document.getElementById("pForm");
+  const listEl = document.getElementById("pList");
+  const dateInp = document.getElementById("pDate");
+  const timeInp = document.getElementById("pTime");
+
+  if (dateInp && !dateInp.value) dateInp.value = new Date().toISOString().split("T")[0];
+  if (timeInp && !timeInp.value) timeInp.value = "06:00";
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function save(arr) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch (_) {}
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
+  function beep() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(740, ctx.currentTime);
+      gain.gain.setValueAtTime(0.15, ctx.currentTime);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 700);
+    } catch (_) {}
+  }
+
+  function render() {
+    const items = load();
+    if (!items.length) {
+      listEl.innerHTML = '<div style="font-size:0.88rem; color:var(--text-muted);">কোনো এলার্ম বা প্রোগ্রাম সেট করা হয়নি।</div>';
+      return;
+    }
+    listEl.innerHTML = items
+      .map(
+        (p) => `
+        <div class="prog-item">
+          <div>
+            <div style="font-weight:800; color:var(--primary);">🔔 ${esc(p.title)} <span class="badge">${esc(p.category)}</span></div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">তারিখ: <strong>${esc(p.date)}</strong> • সময়: <strong>${esc(p.time)}</strong>${p.note ? " • " + esc(p.note) : ""}</div>
+          </div>
+          <button type="button" data-del="${esc(p.id)}" class="btn btn-red">মুছুন</button>
+        </div>
+      `
+      )
+      .join("");
+
+    listEl.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-del");
+        save(load().filter((x) => x.id !== id));
+        render();
+      });
+    });
+  }
+
+  document.getElementById("testBeepBtn").addEventListener("click", () => {
+    beep();
+    alert("🔔 এলার্ম সাউন্ড টেস্ট সম্পন্ন!");
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const item = {
+      id: "p-" + Date.now(),
+      title: document.getElementById("pTitle").value.trim(),
+      date: document.getElementById("pDate").value,
+      time: document.getElementById("pTime").value,
+      category: document.getElementById("pCat").value,
+      note: document.getElementById("pNote").value.trim(),
+      triggered: false
+    };
+    if (!item.title || !item.date || !item.time) return;
+    const arr = load();
+    arr.unshift(item);
+    save(arr);
+    render();
+    form.reset();
+    if (dateInp) dateInp.value = new Date().toISOString().split("T")[0];
+    if (timeInp) timeInp.value = "06:00";
+  });
+
+  setInterval(() => {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    const today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const hm = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    const arr = load();
+    let changed = false;
+    arr.forEach((p) => {
+      if (!p.triggered && p.date === today && p.time === hm) {
+        p.triggered = true;
+        changed = true;
+        beep();
+        alert(`🔔 এলার্ম: ${p.title} (${p.date} ${p.time})`);
+      }
+    });
+    if (changed) save(arr);
+  }, 20000);
+
+  render();
+})();
+</script>
+</body>
+</html>

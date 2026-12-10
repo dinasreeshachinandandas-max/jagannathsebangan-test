@@ -1,1 +1,287 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>অডিও-ভিডিও কীর্তন, পাঠ ও রিলস হাব • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --success: #15803d;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1120px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 720px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.btn {
+  border: none;
+  border-radius: 9px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-green { background: var(--success); }
+.btn-red { background: var(--danger); }
+.media-card {
+  background: #fffaf0;
+  border: 1.5px solid #e6c89c;
+  border-radius: 14px;
+  padding: 14px;
+}
+.badge {
+  display: inline-block;
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">🎬 অডিও-ভিডিও কীর্তন, পাঠ ও রিলস হাব</div>
+      <div class="mod-sub">কীর্তন, ভাগবত পাঠ ও শর্টস/রিলস সংগ্রহ • media-hub-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="seva-roster-test.html" class="mod-link">🪔 সেবা রোস্টার</a>
+      <a href="members-test.html" class="mod-link">📋 সদস্য ও চাঁদা</a>
+      <a href="notice-test.html" class="mod-link">📢 নোটিশ বোর্ড</a>
+      <a href="media-hub-test.html" class="mod-link active">🎬 মিডিয়া হাব</a>
+      <a href="festival-test.html" class="mod-link">🎉 উৎসব</a>
+      <a href="https://jagannathsebangan.vercel.app/panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:4px;">
+      🎬 কীর্তন, ভাগবত পাঠ ও রিলস মিডিয়া হাব
+    </h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      YouTube, Facebook, অডিও/ভিডিও লিংক অথবা ডিভাইস ফাইল থেকে কীর্তন, পাঠ ও রিলস যুক্ত করে এক জায়গায় দেখুন।
+    </p>
+
+    <form id="hubForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="hCat">ক্যাটাগরি *</label>
+          <select id="hCat">
+            <option value="হরিনাম সংকীর্তন">হরিনাম সংকীর্তন</option>
+            <option value="ভাগবত পাঠ">ভাগবত পাঠ</option>
+            <option value="শর্টস / রিলস">শর্টস / রিলস</option>
+            <option value="উৎসব ও আরতি">উৎসব ও আরতি</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="hTitle">শিরোনাম *</label>
+          <input type="text" id="hTitle" required placeholder="যেমন: সন্ধ্যা আরতি ও হরিনাম কীর্তন" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="hUrl">YouTube / Facebook / অডিও বা ভিডিও লিংক</label>
+          <input type="url" id="hUrl" placeholder="https://..." />
+        </div>
+        <div class="form-group">
+          <label for="hFile">অথবা ডিভাইস থেকে অডিও/ভিডিও ফাইল</label>
+          <input type="file" id="hFile" accept="audio/*,video/*" style="padding:6px; font-size:0.82rem;" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-green">➕ মিডিয়া যুক্ত করুন</button>
+    </form>
+
+    <div id="hubGrid" class="grid-2" style="margin-top:16px;"></div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const KEY = "sebangan_media_hub_v1";
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (_) {
+      return [];
+    }
+  }
+  function save(arr) {
+    try { localStorage.setItem(KEY, JSON.stringify(arr.slice(0, 20))); } catch (_) {}
+  }
+  function esc(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function buildPlayer(item) {
+    const src = item.dataUrl || item.url || "";
+    if (!src) return "";
+    if (item.dataUrl && item.mime && item.mime.startsWith("audio/")) {
+      return `<audio src="${esc(src)}" controls style="width:100%; margin-top:8px;"></audio>`;
+    }
+    if (item.dataUrl && item.mime && item.mime.startsWith("video/")) {
+      return `<video src="${esc(src)}" controls style="width:100%; max-height:240px; border-radius:10px; margin-top:8px; background:#000;"></video>`;
+    }
+    const yt = src.match(/(?:youtube\.com\/(?:watch\?v=|live\/|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    if (yt && yt[1]) {
+      return `<iframe src="https://www.youtube.com/embed/${yt[1]}" style="width:100%; height:220px; border:0; border-radius:10px; margin-top:8px;" allowfullscreen></iframe>`;
+    }
+    if (/\.(mp3|wav|ogg|m4a)(\?|$)/i.test(src)) {
+      return `<audio src="${esc(src)}" controls style="width:100%; margin-top:8px;"></audio>`;
+    }
+    if (/\.(mp4|webm|mov)(\?|$)/i.test(src)) {
+      return `<video src="${esc(src)}" controls style="width:100%; max-height:240px; border-radius:10px; margin-top:8px; background:#000;"></video>`;
+    }
+    return `<div style="margin-top:8px;"><a href="${esc(src)}" target="_blank" rel="noopener" style="color:var(--primary); font-weight:700; text-decoration:underline;">🔗 মিডিয়া লিংক খুলুন</a></div>`;
+  }
+
+  function render() {
+    const items = load();
+    const grid = document.getElementById("hubGrid");
+    if (!items.length) {
+      grid.innerHTML = '<div style="font-size:0.88rem; color:var(--text-muted); grid-column:1/-1;">এখনো কোনো কীর্তন, পাঠ বা রিলস যুক্ত করা হয়নি।</div>';
+      return;
+    }
+    grid.innerHTML = items
+      .map(
+        (m) => `
+        <div class="media-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <span class="badge">${esc(m.cat)}</span>
+            <button type="button" data-del="${esc(m.id)}" class="btn btn-red" style="padding:4px 10px; font-size:0.76rem;">মুছুন</button>
+          </div>
+          <div style="font-size:1.02rem; font-weight:800; color:var(--primary-dark); margin-top:6px;">${esc(m.title)}</div>
+          ${buildPlayer(m)}
+        </div>
+      `
+      )
+      .join("");
+
+    grid.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        save(load().filter((x) => x.id !== btn.getAttribute("data-del")));
+        render();
+      });
+    });
+  }
+
+  document.getElementById("hubForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const cat = document.getElementById("hCat").value;
+    const title = document.getElementById("hTitle").value.trim();
+    const url = document.getElementById("hUrl").value.trim();
+    const fileInp = document.getElementById("hFile");
+    const file = fileInp && fileInp.files && fileInp.files[0] ? fileInp.files[0] : null;
+    if (!title) return;
+
+    const finish = (dataUrl, mime) => {
+      const arr = load();
+      arr.unshift({ id: "hub-" + Date.now(), cat, title, url, dataUrl, mime });
+      save(arr);
+      render();
+      e.target.reset();
+    };
+
+    if (file) {
+      const r = new FileReader();
+      r.onload = () => finish(String(r.result || ""), file.type);
+      r.onerror = () => finish("", "");
+      r.readAsDataURL(file);
+    } else if (url) {
+      finish("", "");
+    } else {
+      alert("অনুগ্রহ করে লিংক দিন অথবা ফাইল নির্বাচন করুন।");
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

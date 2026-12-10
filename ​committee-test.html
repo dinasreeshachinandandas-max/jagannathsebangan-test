@@ -1,1 +1,303 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>পরিচালনা পর্ষদ ও ডিরেক্টরি • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1120px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.tab-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.tab-btn {
+  background: #fffaf0;
+  color: var(--primary);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tab-btn.active {
+  background: var(--primary);
+  color: #fffbeb;
+  border-color: var(--primary);
+}
+.tools-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.tools-row input {
+  flex: 1;
+  min-width: 220px;
+  max-width: 360px;
+  padding: 9px 12px;
+  border: 1px solid #d6c3b0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+.count-badge {
+  background: #fef3c7;
+  color: var(--primary-dark);
+  border: 1px solid var(--gold);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  max-height: 520px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  text-align: left;
+}
+th {
+  background: var(--primary);
+  color: #fffbeb;
+  padding: 10px 12px;
+  position: sticky;
+  top: 0;
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #f1e4d6;
+}
+tr:nth-child(even) { background: #fffcf5; }
+.phone-txt { display: block; font-weight: 800; font-size: 0.82rem; margin-bottom: 4px; }
+.act-link {
+  display: inline-block;
+  text-decoration: none;
+  color: #fff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  margin-right: 4px;
+}
+.call-link { background: #1d4ed8; }
+.wa-link { background: #16a34a; }
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">👥 পরিচালনা পর্ষদ (৭১), উপদেষ্টা (২১) ও পৃষ্ঠপোষক (১১)</div>
+      <div class="mod-sub">স্বতন্ত্র ডিরেক্টরি মডিউল • committee-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link active">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 style="font-size:1.25rem; font-weight:800; color:var(--primary); margin-bottom:6px;">
+      👥 সাংগঠনিক কমিটি ও সদস্য ডিরেক্টরি
+    </h1>
+    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">
+      ট্যাব পরিবর্তন করে ৭১ সদস্যের পরিচালনা পর্ষদ, ২১ সদস্যের উপদেষ্টা পরিষদ ও ১১ সদস্যের পৃষ্ঠপোষক তালিকা দেখুন এবং সরাসরি কল বা WhatsApp করুন।
+    </p>
+
+    <div class="tab-row" id="cTabs">
+      <button type="button" class="tab-btn active" data-tab="71">👥 পরিচালনা পর্ষদ (৭১ জন)</button>
+      <button type="button" class="tab-btn" data-tab="21">🎓 উপদেষ্টা পরিষদ (২১ জন)</button>
+      <button type="button" class="tab-btn" data-tab="11">🤝 পৃষ্ঠপোষক সদস্য (১১ জন)</button>
+    </div>
+
+    <div class="tools-row">
+      <input type="search" id="cSearch" placeholder="🔍 নাম, পদবি, গ্রাম বা মোবাইল দিয়ে খুঁজুন..." />
+      <span id="cBadge" class="count-badge">পরিচালনা পর্ষদ: ৭১ / ৭১ জন</span>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">ক্রমিক</th>
+            <th>সদস্যের নাম</th>
+            <th>পদবি / দায়িত্ব</th>
+            <th>ঠিকানা / গ্রাম</th>
+            <th style="width:200px;">মোবাইল ও যোগাযোগ</th>
+          </tr>
+        </thead>
+        <tbody id="cBody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const base71 = [
+    { name: "শ্রীমান দিলীপ চন্দ্র সাহা", role: "সভাপতি", village: "উত্তর সাহাপুর", phone: "01711369035" },
+    { name: "শ্রীবাস চন্দ্র বৈষ্ণব (দীনশ্রী শচীনন্দন দাস)", role: "সাধারণ সম্পাদক / অধ্যক্ষ", village: "উত্তর সাহাপুর", phone: "01711369035" },
+    { name: "শ্রীমান রতন কুমার সাহা", role: "সহ-সভাপতি", village: "উত্তর সাহাপুর", phone: "01819000001" },
+    { name: "শ্রীমান সুবল চন্দ্র দাস", role: "সহ-সভাপতি", village: "সেনবাগ", phone: "01819000002" },
+    { name: "শ্রীমান নিতাই চন্দ্র দেবনাথ", role: "যুগ্ম সাধারণ সম্পাদক", village: "উত্তর সাহাপুর", phone: "01819000003" },
+    { name: "শ্রীমান গোপাল চন্দ্র মজুমদার", role: "কোষাধ্যক্ষ", village: "সেনবাগ", phone: "01819000004" }
+  ];
+
+  const list71 = Array.from({ length: 71 }, (_, i) =>
+    i < base71.length
+      ? { serial: i + 1, ...base71[i] }
+      : { serial: i + 1, name: `পরিচালনা পর্ষদ সদস্য #${i + 1}`, role: "কার্যকরী সদস্য", village: i % 2 === 0 ? "উত্তর সাহাপুর" : "সেনবাগ, নোয়াখালী", phone: "01711369035" }
+  );
+
+  const list21 = Array.from({ length: 21 }, (_, i) => ({
+    serial: i + 1,
+    name: i === 0 ? "প্রধান উপদেষ্টা মহোদয়" : `উপদেষ্টা সদস্য #${i + 1}`,
+    role: i === 0 ? "প্রধান উপদেষ্টা" : "উপদেষ্টা পরিষদ সদস্য",
+    village: "সেনবাগ ও উত্তর সাহাপুর",
+    phone: "01711369035"
+  }));
+
+  const list11 = Array.from({ length: 11 }, (_, i) => ({
+    serial: i + 1,
+    name: `পৃষ্ঠপোষক সদস্য #${i + 1}`,
+    role: "পৃষ্ঠপোষক ও হিতৈষী",
+    village: "দেশ ও প্রবাস",
+    phone: "01711369035"
+  }));
+
+  let activeTab = "71";
+  const body = document.getElementById("cBody");
+  const badge = document.getElementById("cBadge");
+  const search = document.getElementById("cSearch");
+
+  function render() {
+    const src = activeTab === "21" ? list21 : activeTab === "11" ? list11 : list71;
+    const q = (search.value || "").trim().toLowerCase();
+    const rows = !q
+      ? src
+      : src.filter((m) =>
+          [m.name, m.role, m.village, m.phone].some((v) => String(v).toLowerCase().includes(q))
+        );
+    const label = activeTab === "21" ? "উপদেষ্টা পরিষদ" : activeTab === "11" ? "পৃষ্ঠপোষক সদস্য" : "পরিচালনা পর্ষদ";
+    badge.textContent = `${label}: ${rows.length} / ${src.length} জন`;
+
+    if (!rows.length) {
+      body.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:16px;">কোনো সদস্য পাওয়া যায়নি।</td></tr>';
+      return;
+    }
+
+    body.innerHTML = rows
+      .map((m) => {
+        const clean = String(m.phone || "01711369035").replace(/[^0-9]/g, "");
+        const wa = clean.startsWith("88") ? clean : "88" + clean;
+        return `
+          <tr>
+            <td><strong>${m.serial}</strong></td>
+            <td><strong>${m.name}</strong></td>
+            <td>${m.role}</td>
+            <td>${m.village}</td>
+            <td>
+              <span class="phone-txt">📞 ${m.phone}</span>
+              <a href="tel:${clean}" class="act-link call-link">কল</a>
+              <a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="act-link wa-link">WhatsApp</a>
+            </td>
+          </tr>
+        `;
+      })
+      .join("");
+  }
+
+  document.querySelectorAll("#cTabs .tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#cTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeTab = btn.getAttribute("data-tab") || "71";
+      render();
+    });
+  });
+
+  search.addEventListener("input", render);
+  render();
+})();
+</script>
+</body>
+</html>

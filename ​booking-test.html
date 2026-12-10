@@ -1,1 +1,335 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>বুকিং সিস্টেম ও ক্যালেন্ডার • শ্রী শ্রী জগন্নাথ সেবাঙ্গন</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+:root {
+  --primary: #5d190b;
+  --primary-dark: #3e0f06;
+  --accent: #d97706;
+  --gold: #f59e0b;
+  --card-bg: #ffffff;
+  --text-main: #291711;
+  --text-muted: #6b5349;
+  --border-soft: #ead7c3;
+  --danger: #dc2626;
+  --danger-bg: #fef2f2;
+  --success: #15803d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  background: linear-gradient(180deg, #fff8eb 0%, #fffdf7 55%, #fef3c7 100%);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+header.mod-header {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fffbeb;
+  padding: 14px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.16);
+}
+.mod-header-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.mod-title { font-size: 1.15rem; font-weight: 800; }
+.mod-sub { font-size: 0.8rem; color: #fde68a; }
+.mod-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+.mod-link {
+  text-decoration: none;
+  background: rgba(255,255,255,0.15);
+  color: #fffbeb;
+  border: 1px solid rgba(253,230,138,0.4);
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.mod-link.active, .mod-link:hover {
+  background: var(--gold);
+  color: var(--primary-dark);
+  border-color: var(--gold);
+}
+main.mod-main {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  main.mod-main { grid-template-columns: 1fr 1fr; align-items: start; }
+}
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 22px rgba(93,25,11,0.09);
+}
+.card-title { font-size: 1.18rem; font-weight: 800; color: var(--primary); margin-bottom: 4px; }
+.card-desc { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 14px; }
+.cal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  background: #fff7ed; border: 1px solid var(--border-soft); padding: 10px 12px; border-radius: 12px; margin-bottom: 10px;
+}
+.nav-btn {
+  background: var(--primary); color: #fff; border: none; border-radius: 8px;
+  padding: 6px 12px; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.weekdays, .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+.weekdays { font-weight: 700; font-size: 0.85rem; color: var(--primary); margin-bottom: 6px; }
+.day-cell {
+  min-height: 54px; border-radius: 10px; border: 1px solid #e7d8c9; background: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; padding: 4px;
+}
+.day-cell.empty { background: transparent; border-color: transparent; cursor: default; }
+.day-cell.booked { background: var(--danger-bg); border: 1.5px solid var(--danger); color: var(--danger); font-weight: 700; }
+.day-cell.selected { outline: 3px solid var(--accent); }
+.form-group { margin-bottom: 12px; }
+label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+input, select, textarea {
+  width: 100%; padding: 9px 11px; border: 1px solid #d6c3b0; border-radius: 10px; font-family: inherit; font-size: 0.92rem;
+}
+.grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 600px) { .grid-2 { grid-template-columns: 1fr 1fr; } }
+.submit-btn {
+  width: 100%; background: linear-gradient(135deg, var(--primary), #852410); color: #fff;
+  border: none; border-radius: 12px; padding: 12px; font-size: 0.96rem; font-weight: 800; cursor: pointer; font-family: inherit;
+}
+.ticket-box {
+  margin-top: 16px; border: 2px solid var(--accent); background: #fffbeb; border-radius: 14px; padding: 14px; display: none;
+}
+.ticket-box.show { display: block; }
+.detail-box {
+  margin-top: 14px; border: 1.5px solid #fca5a5; background: #fff5f5; border-radius: 12px; padding: 12px; display: none;
+}
+.detail-box.show { display: block; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.act-btn {
+  text-decoration: none; border: none; border-radius: 8px; padding: 7px 12px; font-size: 0.84rem; font-weight: 700; color: #fff; cursor: pointer; font-family: inherit;
+}
+</style>
+</head>
+<body>
+<header class="mod-header">
+  <div class="mod-header-inner">
+    <div>
+      <div class="mod-title">📅 বুকিং সিস্টেম ও ক্যালেন্ডার মডিউল</div>
+      <div class="mod-sub">স্বতন্ত্র পরীক্ষা ও বুকিং প্যানেল • booking-test.html</div>
+    </div>
+    <nav class="mod-nav">
+      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="booking-test.html" class="mod-link active">📅 বুকিং</a>
+      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+    </nav>
+  </div>
+</header>
 
+<main class="mod-main">
+  <section class="card">
+    <h1 class="card-title">📅 অনুষ্ঠান ও সেবা সিডিউল ক্যালেন্ডার</h1>
+    <p class="card-desc">লাল চিহ্নিত (🔴 বুকড) তারিখে ক্লিক করে বুকিং বিবরণ দেখুন অথবা ফাঁকা তারিখে ক্লিক করে বুকিং করুন।</p>
+
+    <div class="cal-head">
+      <button type="button" id="prevM" class="nav-btn">◀ পূর্ববর্তী</button>
+      <strong id="mLabel">ডিসেম্বর ২০২৬</strong>
+      <button type="button" id="nextM" class="nav-btn">পরবর্তী ▶</button>
+    </div>
+
+    <div class="weekdays">
+      <div>রবি</div><div>সোম</div><div>মঙ্গল</div><div>বুধ</div><div>বৃহঃ</div><div>শুক্র</div><div>শনি</div>
+    </div>
+    <div id="calGrid" class="cal-grid"></div>
+
+    <div id="detailBox" class="detail-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <strong id="detailTitle" style="color:var(--danger);"></strong>
+        <button type="button" id="closeDetail" class="act-btn" style="background:var(--danger);">✕</button>
+      </div>
+      <div id="detailBody" style="font-size:0.88rem;"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title">📝 বুকিং আবেদন ফর্ম</h2>
+    <p class="card-desc">সাবমিট করলে স্বয়ংক্রিয় টিকিট নম্বর তৈরি হবে এবং লোকাল/ব্রাউজার স্টোরেজে সংরক্ষিত হবে।</p>
+
+    <form id="bForm">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bName">নাম *</label>
+          <input type="text" id="bName" required placeholder="ভক্তের নাম" />
+        </div>
+        <div class="form-group">
+          <label for="bPhone">মোবাইল / WhatsApp *</label>
+          <input type="tel" id="bPhone" required placeholder="017XXXXXXXX" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="bAddress">ঠিকানা *</label>
+        <input type="text" id="bAddress" required placeholder="গ্রাম / থানা / জেলা" />
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bDate">তারিখ *</label>
+          <input type="date" id="bDate" required />
+        </div>
+        <div class="form-group">
+          <label for="bSlot">সময় / বেলা *</label>
+          <select id="bSlot" required>
+            <option value="">-- নির্বাচন করুন --</option>
+            <option value="সকালে বাল্য ভোগ">সকালে বাল্য ভোগ</option>
+            <option value="দুপুরে রাজভোগ ও প্রসাদ বিতরণ">দুপুরে রাজভোগ ও প্রসাদ বিতরণ</option>
+            <option value="সন্ধ্যায় আরতি ও কীর্তন">সন্ধ্যায় আরতি ও কীর্তন</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="bOccasion">উপলক্ষ *</label>
+          <input type="text" id="bOccasion" required placeholder="যেমন: বিশেষ পূজা / জন্মতিথি" />
+        </div>
+        <div class="form-group">
+          <label for="bGuests">সংখ্যা *</label>
+          <input type="number" id="bGuests" min="1" required placeholder="যেমন: 30" />
+        </div>
+      </div>
+      <button type="submit" class="submit-btn">🎟️ বুকিং টিকিট তৈরি করুন</button>
+    </form>
+
+    <div id="tBox" class="ticket-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px dashed var(--accent); padding-bottom:8px; margin-bottom:8px;">
+        <strong>🎟️ বুকিং টিকিট</strong>
+        <span id="tId" style="background:var(--primary); color:#fef3c7; padding:3px 10px; border-radius:999px; font-size:0.8rem; font-weight:700;"></span>
+      </div>
+      <div id="tSummary" style="font-size:0.88rem;"></div>
+      <div id="tQr" style="margin-top:10px;"></div>
+      <div class="btn-row">
+        <button type="button" id="copyTicketBtn" class="act-btn" style="background:var(--success);">📋 কপি</button>
+        <a id="waTicketLink" href="#" target="_blank" rel="noopener" class="act-btn" style="background:#16a34a;">💬 WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  const STORAGE_KEY = "sebangan_bookings_test_v1";
+  const MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  let y = 2026, m = 11, sel = null;
+  let data = {
+    "2026-12-25": [{ id: "JSB-261225-1001", name: "শ্রীবাস চন্দ্র বৈষ্ণব", phone: "01711369035", address: "উত্তর সাহাপুর, সেনবাগ", date: "2026-12-25", slot: "দুপুরে রাজভোগ ও প্রসাদ বিতরণ", occasion: "বিশেষ প্রসাদ সেবা", guests: "50" }]
+  };
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) data = Object.assign({}, data, JSON.parse(raw));
+  } catch (_) {}
+
+  function save() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
+  }
+  function pad(n) { return n < 10 ? "0" + n : String(n); }
+  function keyOf(yy, mm, dd) { return `${yy}-${pad(mm + 1)}-${pad(dd)}`; }
+
+  function render() {
+    const grid = document.getElementById("calGrid");
+    const lbl = document.getElementById("mLabel");
+    if (!grid || !lbl) return;
+    lbl.textContent = `${MONTHS[m]} ${y}`;
+    grid.innerHTML = "";
+    const first = new Date(y, m, 1).getDay();
+    const total = new Date(y, m + 1, 0).getDate();
+    for (let i = 0; i < first; i++) {
+      const e = document.createElement("div");
+      e.className = "day-cell empty";
+      grid.appendChild(e);
+    }
+    for (let d = 1; d <= total; d++) {
+      const k = keyOf(y, m, d);
+      const list = data[k] || [];
+      const c = document.createElement("div");
+      c.className = "day-cell " + (list.length ? "booked" : "") + (sel === k ? " selected" : "");
+      c.innerHTML = `<div style="font-weight:800;">${d}</div><div style="font-size:0.7rem;">${list.length ? "🔴 বুকড" : "খালি"}</div>`;
+      c.addEventListener("click", () => {
+        sel = k;
+        document.getElementById("bDate").value = k;
+        render();
+        const box = document.getElementById("detailBox");
+        if (list.length) {
+          document.getElementById("detailTitle").textContent = `🔴 ${k} বুকিং বিবরণ`;
+          document.getElementById("detailBody").innerHTML = list.map(b => `<div><strong>${b.occasion}</strong> — ${b.name} (${b.slot}, ${b.guests} জন)</div>`).join("");
+          box.classList.add("show");
+        } else {
+          box.classList.remove("show");
+        }
+      });
+      grid.appendChild(c);
+    }
+  }
+
+  document.getElementById("prevM").addEventListener("click", () => { m--; if (m < 0) { m = 11; y--; } render(); });
+  document.getElementById("nextM").addEventListener("click", () => { m++; if (m > 11) { m = 0; y++; } render(); });
+  document.getElementById("closeDetail").addEventListener("click", () => document.getElementById("detailBox").classList.remove("show"));
+
+  document.getElementById("bForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rec = {
+      id: "JSB-" + Date.now().toString().slice(-6),
+      name: document.getElementById("bName").value.trim(),
+      phone: document.getElementById("bPhone").value.trim(),
+      address: document.getElementById("bAddress").value.trim(),
+      date: document.getElementById("bDate").value,
+      slot: document.getElementById("bSlot").value,
+      occasion: document.getElementById("bOccasion").value.trim(),
+      guests: document.getElementById("bGuests").value.trim()
+    };
+    if (!data[rec.date]) data[rec.date] = [];
+    data[rec.date].push(rec);
+    save();
+    sel = rec.date;
+    render();
+
+    const msg = `🎟️ বুকিং টিকিট: ${rec.id}\nনাম: ${rec.name} (${rec.phone})\nতারিখ: ${rec.date} | ${rec.slot}\nউপলক্ষ: ${rec.occasion} (${rec.guests} জন)`;
+    document.getElementById("tId").textContent = rec.id;
+    document.getElementById("tSummary").innerHTML = `<div><strong>নাম:</strong> ${rec.name}</div><div><strong>তারিখ:</strong> ${rec.date} (${rec.slot})</div><div><strong>উপলক্ষ:</strong> ${rec.occasion} • ${rec.guests} জন</div>`;
+    document.getElementById("waTicketLink").href = "https://wa.me/8801711369035?text=" + encodeURIComponent(msg);
+    document.getElementById("copyTicketBtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg);
+
+    const qrBox = document.getElementById("tQr");
+    if (typeof window.qrcode === "function") {
+      const qr = window.qrcode(0, "L");
+      qr.addData(msg);
+      qr.make();
+      qrBox.innerHTML = qr.createImgTag(3, 2);
+    }
+    document.getElementById("tBox").classList.add("show");
+    e.target.reset();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

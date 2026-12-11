@@ -134,14 +134,14 @@ input, select, textarea {
       <div class="mod-sub">স্বতন্ত্র পরীক্ষা ও বুকিং প্যানেল • booking-test.html</div>
     </div>
     <nav class="mod-nav">
-      <a href="index.html" class="mod-link">🏠 মূল পোর্টাল</a>
-      <a href="general-test.html" class="mod-link">🏛️ জেনারেল</a>
-      <a href="booking-test.html" class="mod-link active">📅 বুকিং</a>
-      <a href="donation-test.html" class="mod-link">💝 ডোনেশন</a>
-      <a href="committee-test.html" class="mod-link">👥 পর্ষদ</a>
-      <a href="accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
-      <a href="private-test.html" class="mod-link">🔔 এলার্ম</a>
-      <a href="panjika.html" class="mod-link">📖 পঞ্জিকা</a>
+      <a href="./index.html" class="mod-link">🏠 মূল পোর্টাল</a>
+      <a href="./general-test.html" class="mod-link">🏛️ জেনারেল</a>
+      <a href="./booking-test.html" class="mod-link active">📅 বুকিং</a>
+      <a href="./donation-test.html" class="mod-link">💝 ডোনেশন</a>
+      <a href="./committee-test.html" class="mod-link">👥 পর্ষদ</a>
+      <a href="./accounts-test.html" class="mod-link">📊 আয়-ব্যয়</a>
+      <a href="./private-test.html" class="mod-link">🔔 এলার্ম</a>
+      <a href="./panjika.html" class="mod-link">📖 পঞ্জিকা</a>
     </nav>
   </div>
 </header>
@@ -173,7 +173,7 @@ input, select, textarea {
 
   <section class="card">
     <h2 class="card-title">📝 বুকিং আবেদন ফর্ম</h2>
-    <p class="card-desc">সাবমিট করলে স্বয়ংক্রিয় টিকিট নম্বর তৈরি হবে এবং লোকাল/ব্রাউজার স্টোরেজে সংরক্ষিত হবে।</p>
+    <p class="card-desc">সাবমিট করলে স্বয়ংক্রিয় টিকিট নম্বর তৈরি হবে এবং ব্রাউজার স্টোরেজে সংরক্ষিত হবে।</p>
 
     <form id="bForm">
       <div class="grid-2">
@@ -237,49 +237,76 @@ input, select, textarea {
 (function () {
   const STORAGE_KEY = "sebangan_bookings_test_v1";
   const MONTHS = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
-  let y = 2026, m = 11, sel = null;
+  const now = new Date();
+  let y = now.getFullYear();
+  let m = now.getMonth();
+  let sel = null;
+
   let data = {
-    "2026-12-25": [{ id: "JSB-261225-1001", name: "শ্রীবাস চন্দ্র বৈষ্ণব", phone: "01711369035", address: "উত্তর সাহাপুর, সেনবাগ", date: "2026-12-25", slot: "দুপুরে রাজভোগ ও প্রসাদ বিতরণ", occasion: "বিশেষ প্রসাদ সেবা", guests: "50" }]
+    "2026-12-25": [{
+      id: "JSB-261225-1001",
+      name: "শ্রীবাস চন্দ্র বৈষ্ণব",
+      phone: "01711369035",
+      address: "উত্তর সাহাপুর, সেনবাগ",
+      date: "2026-12-25",
+      slot: "দুপুরে রাজভোগ ও প্রসাদ বিতরণ",
+      occasion: "বিশেষ প্রসাদ সেবা",
+      guests: "50"
+    }]
   };
 
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) data = Object.assign({}, data, JSON.parse(raw));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") {
+        data = Object.assign({}, data, parsed);
+      }
+    }
   } catch (_) {}
 
   function save() {
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (_) {}
   }
+
   function pad(n) { return n < 10 ? "0" + n : String(n); }
   function keyOf(yy, mm, dd) { return `${yy}-${pad(mm + 1)}-${pad(dd)}`; }
+  function toBnDigits(str) {
+    return String(str).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]);
+  }
 
   function render() {
     const grid = document.getElementById("calGrid");
     const lbl = document.getElementById("mLabel");
     if (!grid || !lbl) return;
-    lbl.textContent = `${MONTHS[m]} ${y}`;
+    lbl.textContent = `${MONTHS[m]} ${toBnDigits(y)}`;
     grid.innerHTML = "";
     const first = new Date(y, m, 1).getDay();
     const total = new Date(y, m + 1, 0).getDate();
+
     for (let i = 0; i < first; i++) {
       const e = document.createElement("div");
       e.className = "day-cell empty";
       grid.appendChild(e);
     }
+
     for (let d = 1; d <= total; d++) {
       const k = keyOf(y, m, d);
-      const list = data[k] || [];
+      const list = Array.isArray(data[k]) ? data[k] : [];
       const c = document.createElement("div");
       c.className = "day-cell " + (list.length ? "booked" : "") + (sel === k ? " selected" : "");
-      c.innerHTML = `<div style="font-weight:800;">${d}</div><div style="font-size:0.7rem;">${list.length ? "🔴 বুকড" : "খালি"}</div>`;
+      c.innerHTML = `<div style="font-weight:800;">${toBnDigits(d)}</div><div style="font-size:0.7rem;">${list.length ? "🔴 বুকড" : "খালি"}</div>`;
       c.addEventListener("click", () => {
         sel = k;
-        document.getElementById("bDate").value = k;
+        const dateInput = document.getElementById("bDate");
+        if (dateInput) dateInput.value = k;
         render();
         const box = document.getElementById("detailBox");
         if (list.length) {
-          document.getElementById("detailTitle").textContent = `🔴 ${k} বুকিং বিবরণ`;
-          document.getElementById("detailBody").innerHTML = list.map(b => `<div><strong>${b.occasion}</strong> — ${b.name} (${b.slot}, ${b.guests} জন)</div>`).join("");
+          document.getElementById("detailTitle").textContent = `🔴 ${toBnDigits(k)} বুকিং বিবরণ`;
+          document.getElementById("detailBody").innerHTML = list.map(b =>
+            `<div><strong>${b.occasion}</strong> — ${b.name} (${b.slot}, ${toBnDigits(b.guests)} জন)</div>`
+          ).join("");
           box.classList.add("show");
         } else {
           box.classList.remove("show");
@@ -295,12 +322,13 @@ input, select, textarea {
 
   document.getElementById("bForm").addEventListener("submit", (e) => {
     e.preventDefault();
+    const chosenDate = document.getElementById("bDate").value;
     const rec = {
       id: "JSB-" + Date.now().toString().slice(-6),
       name: document.getElementById("bName").value.trim(),
       phone: document.getElementById("bPhone").value.trim(),
       address: document.getElementById("bAddress").value.trim(),
-      date: document.getElementById("bDate").value,
+      date: chosenDate,
       slot: document.getElementById("bSlot").value,
       occasion: document.getElementById("bOccasion").value.trim(),
       guests: document.getElementById("bGuests").value.trim()
@@ -313,9 +341,21 @@ input, select, textarea {
 
     const msg = `🎟️ বুকিং টিকিট: ${rec.id}\nনাম: ${rec.name} (${rec.phone})\nতারিখ: ${rec.date} | ${rec.slot}\nউপলক্ষ: ${rec.occasion} (${rec.guests} জন)`;
     document.getElementById("tId").textContent = rec.id;
-    document.getElementById("tSummary").innerHTML = `<div><strong>নাম:</strong> ${rec.name}</div><div><strong>তারিখ:</strong> ${rec.date} (${rec.slot})</div><div><strong>উপলক্ষ:</strong> ${rec.occasion} • ${rec.guests} জন</div>`;
+    document.getElementById("tSummary").innerHTML =
+      `<div><strong>নাম:</strong> ${rec.name}</div><div><strong>তারিখ:</strong> ${toBnDigits(rec.date)} (${rec.slot})</div><div><strong>উপলক্ষ:</strong> ${rec.occasion} • ${toBnDigits(rec.guests)} জন</div>`;
     document.getElementById("waTicketLink").href = "https://wa.me/8801711369035?text=" + encodeURIComponent(msg);
-    document.getElementById("copyTicketBtn").onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg);
+
+    const copyBtn = document.getElementById("copyTicketBtn");
+    copyBtn.onclick = async () => {
+      const orig = copyBtn.textContent;
+      try {
+        await navigator.clipboard.writeText(msg);
+        copyBtn.textContent = "✓ কপি হয়েছে";
+      } catch (_) {
+        copyBtn.textContent = "কপি ব্যর্থ";
+      }
+      setTimeout(() => { copyBtn.textContent = orig; }, 1600);
+    };
 
     const qrBox = document.getElementById("tQr");
     if (typeof window.qrcode === "function") {
@@ -323,9 +363,13 @@ input, select, textarea {
       qr.addData(msg);
       qr.make();
       qrBox.innerHTML = qr.createImgTag(3, 2);
+    } else {
+      qrBox.innerHTML = `<div style="font-size:0.8rem; color:var(--text-muted);">QR জেনারেটর অফলাইন/অনুপলব্ধ—WhatsApp বা কপি ব্যবহার করুন।</div>`;
     }
+
     document.getElementById("tBox").classList.add("show");
     e.target.reset();
+    if (chosenDate) document.getElementById("bDate").value = chosenDate;
   });
 
   render();

@@ -1,0 +1,48 @@
+{
+  "name": "শ্রী শ্রী জগন্নাথ সেবাঙ্গন (টেস্ট)",
+  "short_name": "Sebangan Test",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffdf7",
+  "theme_color": "#5d190b",
+  "id": "com.jagannathsebangan.test.app",
+  "description": "শ্রী শ্রী জগন্নাথ সেবাঙ্গন ও রাধাকৃষ্ণ গৌর নিত্যানন্দ প্রেম সেবাকুঞ্জ — টেস্ট পোর্টাল",
+  "icons": [
+    {
+      "src": "./Tample_logo_192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./Tample_logo_196.png",
+      "sizes": "196x196",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./Tample_logo_512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "বুকিং সিস্টেম",
+      "short_name": "বুকিং",
+      "url": "./booking-test.html"
+    },
+    {
+      "name": "অনলাইন ডোনেশন",
+      "short_name": "ডোনেশন",
+      "url": "./donation-test.html"
+    },
+    {
+      "name": "মিডিয়া হাব",
+      "short_name": "মিডিয়া",
+      "url": "./media-hub-test.html"
+    }
+  ]
+}

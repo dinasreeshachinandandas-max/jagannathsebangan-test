@@ -1,7 +1,13 @@
-const CACHE_NAME = "jagannath-sebangan-test-v1";
+const CACHE_NAME = "jagannath-sebangan-test-v2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
+  "./manifest.json",
+  "./panjika.html",
+  "./Tample_logo_192.png",
+  "./Tample_logo_196.png",
+  "./Tample_logo_512.png",
+  "./bangla-qr.png",
   "./general-test.html",
   "./booking-test.html",
   "./donation-test.html",
